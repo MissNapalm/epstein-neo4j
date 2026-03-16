@@ -1,0 +1,750 @@
+// Node types: "center", "convicted", "suspicious", "possibly"
+// Single source of truth — index.html reads from this file
+
+const graphData = {
+    nodes: [
+        // ═══════════════════════════════════════════════════════
+        // CORE OPERATIONS RING
+        // ═══════════════════════════════════════════════════════
+
+        {id:"epstein",label:"Jeffrey Epstein",type:"center",radius:32,
+            agency:"CENTRAL NODE",role:"Financier · Sex Trafficker · Intelligence Asset",status:"DECEASED — FOUND DEAD IN CELL",networth:"$577M (at death)",
+            intelRole:"Convicted sex offender and suspected intelligence asset who ran a multi-decade sexual blackmail operation. Former US Attorney Alexander Acosta told the Trump transition team Epstein 'belonged to intelligence' and to 'leave it alone.' Properties contained hidden cameras. His wealth had no traceable legitimate origin.",
+            epsteinLink:"He is the center. Every node connects through documented visits, financial transfers, court filings, flight logs, or victim testimony.",
+            significance:"Despite hundreds of victims and dozens of men named under oath, only Epstein and Maxwell were ever prosecuted. The 2008 Non-Prosecution Agreement immunized all co-conspirators by name. His death in federal custody — with broken cameras and sleeping guards — ensured he never testified.",
+            desc:"Jeffrey Epstein was a college dropout hired at 20 to teach math at the elite Dalton School by OSS officer Donald Barr. He moved to Bear Stearns, then into private finance under the sole patronage of Les Wexner, who gave him power of attorney, a $77M Manhattan townhouse, and control of ~$1.4B in assets. He operated from properties in Manhattan, Palm Beach, New Mexico, Paris, and his private island (Little St. James, USVI). He cultivated relationships with heads of state, royalty, billionaires, intelligence officials, and scientists — offering access, funding, and underage girls. Victims numbered in the hundreds.",
+            evidence:"Convicted 2008 Florida (secret NPA). Re-arrested July 2019 federal sex trafficking charges. Found dead Aug 10, 2019 MCC New York — ruled suicide, disputed by Dr. Michael Baden (findings consistent with homicidal strangulation). Hidden cameras in multiple properties. Black book with 1,500+ names. Flight logs documenting hundreds of passengers. $577M estate. Shell companies across multiple jurisdictions. Over 40 victims identified by FBI.",
+            link:"Every investigation into Epstein was blocked, delayed, or neutered. The 2008 NPA was illegal under the Crime Victims' Rights Act. The SDNY case was terminated by his death. No client list has ever been released. His financial records remain sealed."},
+
+        {id:"maxwell_g",label:"Ghislaine Maxwell",type:"center",radius:24,
+            agency:"EPSTEIN ORGANIZATION / TERRAMAR PROJECT",role:"Co-Conspirator · Primary Recruiter · Convicted",status:"CONVICTED — 20yr sentence",
+            intelRole:"Daughter of confirmed triple intelligence agent Robert Maxwell (Mossad/KGB/MI6). Primary operator of Epstein's recruitment and grooming pipeline. Convicted December 2021 on five federal counts including sex trafficking of a minor.",
+            epsteinLink:"Epstein's most intimate partner and operational co-conspirator from approximately 1991 until his death. She recruited, groomed, and delivered victims. She maintained the social cover that gave Epstein access to elite circles.",
+            significance:"The only person besides Epstein ever criminally charged. Her trial was notable for what was NOT allowed — the defense was barred from presenting an intelligence defense, and the client list was never entered into evidence. She has never named names.",
+            desc:"Ghislaine Maxwell is the youngest daughter of Robert Maxwell, the media baron confirmed as a Mossad, KGB, and MI6 asset who died under mysterious circumstances in 1991. After her father's death and the collapse of his empire, she moved to New York and began her relationship with Epstein. She served as his social fixer, introducing him to Prince Andrew, Bill Clinton, and dozens of other powerful figures. Multiple victims testified she directly participated in abuse, recruited girls as young as 14, and trained victims in how to service Epstein and his associates.",
+            evidence:"Convicted Dec 2021 on five federal counts. Victim testimony from Annie Farmer, Kate, Jane, Carolyn, and Virginia Giuffre. Photographs with victims. Flight logs showing hundreds of trips. Property records (Epstein purchased homes for her). TerraMar Project (ocean charity) used as cover. Found hiding in New Hampshire under alias.",
+            link:"Maxwell is the firewall. She knows every name, every visit, every transaction. Her silence — maintained through conviction and sentencing — suggests either extraordinary loyalty or extraordinary leverage being applied."},
+
+        {id:"kellen",label:"Sarah Kellen",type:"center",radius:16,
+            agency:"EPSTEIN ORGANIZATION",role:"Executive Assistant · Scheduler · Named Co-Conspirator",status:"GRANTED IMMUNITY — never charged",
+            intelRole:"The logistical backbone of Epstein's day-to-day abuse operation. She personally scheduled underage victims for 'appointments' with Epstein and his associates at all properties. Named as co-conspirator in federal documents.",
+            epsteinLink:"Epstein's most senior assistant. Directly managed the calendar of abuse — she knew every name, every visit, every girl. Victims describe her calling them to schedule sessions.",
+            significance:"Kellen is arguably the most important uncharged co-conspirator. She had direct operational knowledge of every victim interaction. The 2008 NPA granted her immunity by name, ensuring she could never be compelled to testify against Epstein's associates.",
+            desc:"Sarah Kellen (now Sarah Kellen Vickers) served as Epstein's executive assistant and was the primary point of contact for scheduling victims. Multiple victims testified that Kellen called them directly to arrange visits to Epstein's homes. She maintained Epstein's contact books and managed his calendar across all properties. She was physically present during abuse and helped manage victims' movements. After receiving immunity, she married NASCAR driver Brian Vickers and became a luxury interior designer in New York.",
+            evidence:"Named co-conspirator in 2008 Non-Prosecution Agreement. Victim testimony from multiple women describing her scheduling role. FBI investigation records documenting her as key organizer. Phone records. Travel records showing presence at all Epstein properties. Immunity deal signed by Alexander Acosta's office.",
+            link:"Kellen scheduled the rapes. She knew every victim, every perpetrator, every date. She was given immunity specifically to prevent her testimony from being compelled. She now lives freely as a luxury designer in Manhattan."},
+
+        {id:"marcinkova",label:"Nadia Marcinkova",type:"center",radius:14,
+            agency:"EPSTEIN ORGANIZATION",role:"Trafficked Victim Turned Participant · Named Co-Conspirator",status:"GRANTED IMMUNITY",
+            intelRole:"Originally trafficked from Eastern Europe as a teenager, allegedly 'purchased' by Epstein from her family. Transitioned from victim to participant in the abuse of other girls. Named co-conspirator granted immunity.",
+            epsteinLink:"Brought into Epstein's orbit as a minor, reportedly purchased from her family in the former Yugoslavia. Victims testified she participated in their abuse at Epstein's direction.",
+            significance:"Marcinkova represents the most disturbing aspect of the grooming pipeline — a trafficked child who was conditioned into becoming a perpetrator. Her immunity deal ensured this pattern was never fully investigated.",
+            desc:"Nadia Marcinkova (now Nadia Marcinko) was brought to the United States from the former Yugoslavia as a teenager. Epstein reportedly told others he had 'purchased' her from her family. Multiple victims testified that Marcinkova was present during and participated in their abuse. She was named as a co-conspirator in federal documents but received immunity under the 2008 NPA. She subsequently obtained a pilot's license, became a licensed pilot, and changed her name. She has never publicly discussed her time with Epstein.",
+            evidence:"Named co-conspirator in NPA. Multiple victim depositions describing her participation. Immigration records. Epstein's own statements about 'purchasing' her. Changed identity post-immunity. Currently operates as a pilot.",
+            link:"Marcinkova's trajectory — from purchased child to immunized co-conspirator to free woman with a new identity — encapsulates how the system protected everyone except the victims."},
+
+        {id:"groff",label:"Lesley Groff",type:"center",radius:14,
+            agency:"EPSTEIN ORGANIZATION",role:"Executive Assistant · Logistics · Named Co-Conspirator",status:"GRANTED IMMUNITY",
+            intelRole:"Managed all travel logistics, property coordination, and flight bookings for Epstein's operation across multiple continents. Named co-conspirator who had complete visibility into the movement of victims and associates.",
+            epsteinLink:"Epstein's longest-serving assistant. Booked every flight on the Lolita Express, managed every property, coordinated every visit. She was the logistical infrastructure of the trafficking operation.",
+            significance:"Groff is the person who could reconstruct the complete timeline — who went where, when, with whom. Her immunity ensures that reconstruction never happens through compelled testimony.",
+            desc:"Lesley Groff served as Epstein's executive assistant for over two decades, managing the logistical infrastructure that enabled his trafficking operation. She booked flights on his Boeing 727 and Gulfstream, coordinated staff at his Manhattan townhouse, Palm Beach estate, New Mexico ranch, Paris apartment, and private island. She managed guest lists, travel arrangements, and property access. Victims described interacting with her as part of the scheduling apparatus.",
+            evidence:"Named co-conspirator in 2008 NPA. Flight booking records across decades. Property management documents. Staff coordination records. Victim testimony. Immunity deal.",
+            link:"Groff booked the flights. She knows every passenger on every trip to every property for twenty years. That information has never been compelled from her."},
+
+        {id:"brunel",label:"Jean-Luc Brunel",type:"center",radius:16,
+            agency:"MC2 MODEL MANAGEMENT",role:"Modeling Agent · European Recruiter · Charged",status:"DIED BEFORE TRIAL — found hanged in cell",
+            intelRole:"French modeling agent who served as Epstein's primary European recruitment pipeline. Used the modeling industry to identify, recruit, and deliver young women and girls. MC2 Model Management was directly funded by Epstein.",
+            epsteinLink:"Epstein bankrolled MC2 Model Management, which Brunel used to recruit models — many underage — from South America, Eastern Europe, and France. Brunel had his own apartment in Epstein's Manhattan townhouse. Flight logs show extensive travel together.",
+            significance:"Brunel's death in a Paris prison cell — by hanging, before trial, with the same camera and guard failures as Epstein — is either an extraordinary coincidence or evidence that the pattern of silencing witnesses extends beyond US jurisdiction.",
+            desc:"Jean-Luc Brunel was one of the most powerful modeling agents in the world, running MC2 Model Management with direct financial backing from Epstein. He was accused of using the modeling industry as a pipeline to recruit young women and girls for Epstein. Brunel had been accused of sexual assault by models since the 1980s. He was arrested in France in December 2020 on charges of rape of minors and sexual harassment. He was found hanged in his prison cell on February 19, 2022, before his trial could begin.",
+            evidence:"MC2 funded by Epstein ($1M+ documented). Flight logs showing hundreds of shared trips. Victim testimony from Virginia Giuffre and others. French criminal charges. Multiple modeling industry complaints dating to 1980s. Apartment in Epstein's townhouse. Found dead in cell — same pattern as Epstein.",
+            link:"Two key witnesses in the same case, in two different countries, both found hanged in their cells before they could testify. Both with surveillance failures. The statistical probability of this coincidence has never been formally assessed."},
+
+        {id:"casablancas",label:"John Casablancas",type:"suspicious",radius:15,
+            agency:"ELITE MODEL MANAGEMENT",role:"Modeling Mogul · Pipeline Architect",status:"DECEASED",
+            intelRole:"Founder of Elite Model Management, the world's most powerful modeling agency. Documented history of sexual relationships with underage models. Close business partner of Jean-Luc Brunel. Together they built the modeling industry pipeline that fed victims into the Epstein network.",
+            epsteinLink:"Business partner and close associate of Jean-Luc Brunel, who ran MC2 with Epstein's money. Casablancas and Brunel operated in the same modeling circles and shared the same pattern of targeting underage girls.",
+            significance:"Casablancas represents the systemic use of the modeling industry as a trafficking pipeline — a pattern that predated Epstein and was industrialized by his funding of MC2.",
+            desc:"John Casablancas founded Elite Model Management in 1972 and built it into the world's most powerful modeling agency. He had documented sexual relationships with models as young as 15. He was Jean-Luc Brunel's mentor and business partner. The modeling industry pipeline — using the promise of careers to recruit vulnerable young women from developing countries — became a core recruitment mechanism for Epstein's network. Casablancas died in 2013.",
+            evidence:"Documented underage relationships including with Stephanie Seymour (age 16). Brunel business partnership. Elite Model Management complaints. Industry-wide pattern of exploitation.",
+            link:"The modeling industry was not incidental to Epstein's operation — it was structural infrastructure. Casablancas and Brunel built the pipeline that Epstein funded and weaponized."},
+
+        {id:"wexner",label:"Les Wexner",type:"center",radius:20,
+            agency:"L BRANDS / VICTORIA'S SECRET",role:"Billionaire Retailer · Mega Group · Sole Known Client",status:"NAMED IN FILES — never investigated",networth:"$5.3B",
+            intelRole:"The unexplained source of Epstein's entire financial empire. Gave Epstein power of attorney over $1.4B in assets, transferred a $77M Manhattan townhouse for $0, and was Epstein's only known financial management client. Co-founder of the Mega Group, a secretive organization of billionaires with documented Israeli intelligence ties.",
+            epsteinLink:"Full power of attorney granted 1991. $77M townhouse at 9 E. 71st St transferred for zero consideration — this became the operational headquarters of Epstein's network. Victoria's Secret pipeline allegations from multiple models who said they were recruited through the brand. Wexner is the only documented 'client' of Epstein's supposed financial management business.",
+            significance:"Without Wexner, there is no Epstein empire. No $77M townhouse. No planes. No island. No network. The entire financial infrastructure traces back to one man who has never faced a criminal investigation, never been deposed under oath about Epstein, and never explained why he gave a former math teacher control of his fortune.",
+            desc:"Les Wexner built L Brands into a retail empire encompassing Victoria's Secret, Bath & Body Works, Abercrombie & Fitch, and The Limited. In 1991, he granted Jeffrey Epstein — a man with no traceable clients, no financial track record, and no credentials — complete power of attorney over his finances, including control of approximately $1.4 billion in assets. He transferred the Manhattan townhouse at 9 East 71st Street — one of the largest private residences in New York — to Epstein for $0. This property became the operational center of Epstein's trafficking network, complete with hidden cameras. Wexner is a co-founder of the Mega Group, a secretive organization of Jewish-American billionaires that has documented ties to Israeli intelligence. The Wexner Foundation gave former Israeli PM Ehud Barak $2.3M.",
+            evidence:"Power of attorney document dated 1991. Deed transfer of $77M property for $0. Mega Group membership (co-founded with Charles Bronfman). Wexner Foundation payments to Barak. Victoria's Secret recruitment pipeline (multiple model complaints). After Epstein's arrest, Wexner claimed Epstein 'misappropriated vast sums' but never pursued legal action. No criminal investigation opened.",
+            link:"Les Wexner is the single most important uninvestigated figure in this network. He created Epstein's financial power from nothing. The question that has never been answered: why would a billionaire give everything to a man with no qualifications? The Mega Group connection suggests the answer may involve state-level intelligence operations."},
+
+        {id:"black",label:"Leon Black",type:"suspicious",radius:16,
+            agency:"APOLLO GLOBAL MANAGEMENT",role:"Private Equity Billionaire · $158M in Fees",status:"STEPPED DOWN AS CEO",networth:"$14B",
+            intelRole:"Paid Epstein $158 million in 'advisory fees' — a sum so extraordinary it defies any legitimate financial explanation. This was the single largest documented payment to Epstein from any individual. Stepped down as Apollo CEO after an independent review confirmed the payments.",
+            epsteinLink:"$158M in fees paid to Epstein over approximately five years, primarily after Epstein's 2008 conviction. Black maintained the relationship was legitimate financial and tax advice. Independent review by Dechert LLP confirmed the payments but found 'no evidence' Black participated in criminal activity.",
+            significance:"$158M is not an advisory fee. No financial advisor in history has commanded that rate. The Dechert review was commissioned by Apollo's board — the same board Black controlled. The question of what Black was actually paying for has never been independently investigated.",
+            desc:"Leon Black co-founded Apollo Global Management, one of the world's largest private equity firms managing over $500B in assets. He paid Jeffrey Epstein approximately $158 million in advisory and tax planning fees, primarily between 2012 and 2017 — years after Epstein's conviction. The payments were structured through various entities and were not publicly disclosed until reported by the New York Times in 2019. An independent review by law firm Dechert LLP, commissioned by Apollo's board, confirmed the payment amount but found no evidence Black knew of or participated in Epstein's criminal activities. Black stepped down as Apollo CEO in March 2021 but remained as chairman before fully departing.",
+            evidence:"$158M confirmed by Dechert LLP review. New York Times reporting. Apollo board investigation. Stepped down as CEO 2021. Estate planning and tax work cited as justification. Epstein visits to Apollo offices documented.",
+            link:"You don't pay $158 million for tax advice. You pay $158 million for something you can't put on an invoice. Black has never been questioned under oath about what he received in exchange."},
+
+        {id:"staley",label:"Jes Staley",type:"center",radius:19,
+            agency:"JPMORGAN CHASE / BARCLAYS",role:"Banker · Epstein's Primary Banking Relationship",status:"RESIGNED — FCA investigation",networth:"$120M",
+            intelRole:"Epstein's most documented banking relationship and the JPMorgan executive who maintained Epstein as a client through and after his 2008 conviction. Exchanged approximately 1,200 emails with Epstein. Visited Epstein in prison. Referenced in the 'snow white' email. Later became CEO of Barclays, where the UK Financial Conduct Authority investigated his Epstein ties.",
+            epsteinLink:"~1,200 emails exchanged. Prison visits during Epstein's 2008 sentence. Epstein visited Staley on his yacht. 'Snow White' email reference. JPMorgan kept Epstein as a client on Staley's watch. After leaving JPMorgan, Staley became Barclays CEO until the FCA investigation forced his resignation.",
+            significance:"Staley is the human proof that JPMorgan knowingly banked a convicted sex trafficker. His 1,200 emails represent the most extensive documented communication between Epstein and any banker. The 'Snow White' reference has never been explained. JPMorgan's $290M victim settlement confirms institutional liability.",
+            desc:"Jes Staley ran JPMorgan's private banking division and maintained Epstein as a client through and after his 2008 conviction for soliciting prostitution from a minor. He exchanged approximately 1,200 emails with Epstein — an extraordinary volume that suggests a relationship far beyond banker-client. He visited Epstein in the Palm Beach County jail. One email from Staley to Epstein contained a reference to 'Snow White' that has never been publicly explained. Epstein visited Staley on his yacht. After leaving JPMorgan, Staley became CEO of Barclays in December 2015. In 2021, following a UK Financial Conduct Authority investigation into his characterization of his Epstein relationship, Staley resigned from Barclays.",
+            evidence:"~1,200 emails (disclosed in JPMorgan litigation). Prison visits confirmed. 'Snow White' email. Yacht visit documented. FCA investigation findings. Resigned from Barclays Nov 2021. JPMorgan paid $290M to victims, $75M to USVI in settlements.",
+            link:"1,200 emails between a senior banker and a convicted sex offender. The content of those emails has never been fully disclosed. 'Snow White' remains unexplained. What was the nature of this relationship?"},
+
+        {id:"dimon",label:"Jamie Dimon",type:"suspicious",radius:16,
+            agency:"JPMORGAN CHASE",role:"CEO · Institutional Enabler",status:"NAMED IN FILES",networth:"$2.6B",
+            intelRole:"CEO of JPMorgan Chase, which maintained Epstein as a private banking client from 1998 to 2013 — including five years after his 2008 sex offender conviction. Internal emails showed senior leadership was aware of Epstein's criminal history. JPMorgan paid $365M in settlements related to the Epstein relationship.",
+            epsteinLink:"Oversaw JPMorgan during entire Epstein banking relationship. Internal compliance flagged the Epstein account multiple times. Epstein was not exited as client until 2013. Dimon testified he had no personal relationship with Epstein but could not explain why compliance flags were overridden.",
+            significance:"JPMorgan is the largest bank in the world. Its decision to keep banking Epstein after his conviction — overriding internal compliance — required senior-level authorization. The $365M in settlements (victims + USVI) is the largest financial consequence any institution has faced for enabling Epstein, and it confirms institutional knowledge.",
+            desc:"Jamie Dimon has been CEO of JPMorgan Chase since 2005. Under his leadership, the bank maintained Jeffrey Epstein as a private banking client from 1998 through 2013, including five years after Epstein's 2008 conviction. Internal compliance staff flagged the Epstein relationship multiple times, but the account was maintained. Jes Staley, then head of private banking, managed the relationship directly. In 2023, JPMorgan paid $290M to settle a class action by Epstein victims and $75M to settle with the US Virgin Islands — a combined $365M that represents the bank's admission it enabled the trafficking operation through financial services.",
+            evidence:"$290M victim settlement (2023). $75M USVI settlement. Internal compliance flags documented in litigation. Epstein account maintained 2008-2013 post-conviction. Dimon deposition testimony. Staley email trail showing institutional knowledge.",
+            link:"The largest bank in the world kept a convicted child sex trafficker as a client for five years after his conviction, overriding its own compliance department. $365M in settlements confirms they knew."},
+
+        {id:"hoffenberg",label:"Steven Hoffenberg",type:"suspicious",radius:14,
+            agency:"TOWERS FINANCIAL CORPORATION",role:"Early Business Partner · Ponzi Scheme Co-Architect",status:"DECEASED (2022)",
+            intelRole:"Epstein's first known business partner and the co-architect of the $475M Towers Financial Ponzi scheme — one of the largest financial frauds of its era. Hoffenberg served 18 years in federal prison. Epstein was never charged despite being named as co-architect. Hoffenberg publicly stated Epstein was protected by intelligence agencies.",
+            epsteinLink:"Business partners at Towers Financial in the late 1980s. Co-architected the $475M Ponzi scheme. Hoffenberg took sole criminal responsibility while Epstein walked free. Hoffenberg later stated publicly that Epstein was an intelligence asset and was protected from prosecution.",
+            significance:"The Towers Financial case is the origin story of Epstein's legal immunity. A $475M fraud — and only one partner went to prison. This established the pattern that would repeat with the 2008 NPA: Epstein was untouchable. Hoffenberg's claim that Epstein was intelligence-protected is corroborated by Acosta's 'belonged to intelligence' statement.",
+            desc:"Steven Hoffenberg was a New York financier who partnered with Epstein at Towers Financial Corporation in the late 1980s. Together they orchestrated a $475 million Ponzi scheme that defrauded thousands of investors. When the scheme collapsed, Hoffenberg was arrested, tried, and sentenced to 18 years in federal prison. Epstein — despite being co-architect of the fraud — was never charged, never arrested, and never named as a defendant. Hoffenberg served his full sentence and, after release, publicly stated that Epstein was protected from prosecution because he was an intelligence asset. Hoffenberg was found dead in his apartment in August 2022 at age 77.",
+            evidence:"$475M Ponzi scheme documented in SEC filings and federal case. Hoffenberg's 18-year sentence. Epstein never charged. Hoffenberg's public statements naming Epstein as co-architect. Hoffenberg's claims of intelligence protection. Found dead 2022.",
+            link:"In a $475M fraud, one man got 18 years and the other got nothing. That's not luck. That's protection."},
+
+        {id:"dershowitz",label:"Alan Dershowitz",type:"center",radius:17,
+            agency:"HARVARD LAW SCHOOL",role:"Attorney · NPA Architect · Named by Victim",status:"SETTLED SUIT WITH GIUFFRE",networth:"$50M",
+            intelRole:"Harvard Law professor who served as Epstein's personal attorney and was instrumental in negotiating the 2008 Non-Prosecution Agreement — the deal that gave immunity to all named co-conspirators and was later ruled to have violated the Crime Victims' Rights Act. Named by Virginia Giuffre under oath as a direct participant in abuse. Settled defamation lawsuit with Giuffre in 2024.",
+            epsteinLink:"Defense attorney who negotiated the 2008 NPA with Alexander Acosta. The NPA immunized all co-conspirators — a provision Dershowitz personally advocated for. Named under oath by Virginia Giuffre as having abused her on Epstein's island and at other locations. Flight logs confirm travel on Epstein's planes. Settled with Giuffre in 2024, later claimed to 'regret' the settlement.",
+            significance:"Dershowitz is simultaneously Epstein's lawyer and an accused participant — a dual role that represents an extraordinary conflict of interest. He designed the legal instrument (the NPA) that prevented prosecution of everyone in the network including, potentially, himself.",
+            desc:"Alan Dershowitz is a Harvard Law professor and high-profile defense attorney who represented Jeffrey Epstein during the 2008 federal investigation. He was instrumental in negotiating the Non-Prosecution Agreement with then-US Attorney Alexander Acosta — a deal that gave Epstein a 13-month county jail sentence with work release instead of federal trafficking charges, and critically, granted immunity to all named and unnamed co-conspirators. Virginia Giuffre named Dershowitz under oath as having sexually abused her on multiple occasions at Epstein's properties. Dershowitz vigorously denied all allegations and countersued. In 2024, he settled the defamation suit with Giuffre, then publicly stated he regretted settling.",
+            evidence:"Negotiated 2008 NPA (documented in federal records). Named under oath by Virginia Giuffre. Flight logs showing travel on Epstein planes. Settled defamation suit 2024. Publicly confirmed close relationship with Epstein. NPA later ruled to have violated Crime Victims' Rights Act by Judge Kenneth Marra.",
+            link:"The man who designed the legal shield that protected Epstein's entire network was simultaneously accused by a victim of being a participant. He built the lock and may have needed it for himself."},
+
+        {id:"starr",label:"Ken Starr",type:"suspicious",radius:16,
+            agency:"KIRKLAND & ELLIS / BAYLOR UNIVERSITY",role:"Former Solicitor General · Epstein Defense Attorney",status:"DECEASED (2022)",
+            intelRole:"Hired by Epstein as defense attorney. Used political connections to help secure the 2008 Non-Prosecution Agreement. Previously led the Clinton-Lewinsky investigation as Independent Counsel.",
+            epsteinLink:"Part of Epstein's defense team alongside Dershowitz. Lobbied the DOJ and helped negotiate the NPA that shielded Epstein's co-conspirators from federal prosecution.",
+            significance:"The man who investigated a president over a consensual affair later defended a sex trafficker and helped him escape federal prosecution. Later removed as Baylor president during a sexual assault scandal.",
+            desc:"Ken Starr was a former US Solicitor General and Independent Counsel best known for the Clinton-Lewinsky investigation. He was hired by Epstein as part of his elite defense team and used his political connections to lobby for the 2008 NPA. He later became president of Baylor University, where he was removed during a sexual assault scandal involving the football program.",
+            evidence:"Part of Epstein defense team (court records). Lobbied DOJ for NPA alongside Dershowitz. Clinton investigation background. Removed from Baylor over sexual assault scandal oversight failures. Deceased September 2022.",
+            link:"The prosecutor who nearly impeached a president over a consensual affair then defended a man who trafficked children — and helped get him the deal of the century."},
+
+        {id:"boies",label:"David Boies",type:"suspicious",radius:16,
+            agency:"BOIES SCHILLER FLEXNER",role:"Attorney · Represented Both Epstein and Giuffre's Side",status:"NAMED IN FILES",networth:"$100M+",
+            intelRole:"One of America's most prominent trial lawyers who represented both sides of the Epstein case at different points — an extraordinary conflict. His firm also hired Black Cube, the Israeli private intelligence firm staffed by former Mossad agents, to investigate Epstein's accusers on behalf of Harvey Weinstein.",
+            epsteinLink:"Represented Epstein in legal matters. Later, his firm was involved in cases adverse to Epstein. Hired Black Cube (ex-Mossad operatives) to surveil and discredit accusers in the Weinstein case — the same playbook used against Epstein's victims.",
+            significance:"Boies operated on both sides of the predator-accountability divide. His firm's use of Black Cube against accusers reveals how elite legal infrastructure was weaponized to protect powerful abusers.",
+            desc:"David Boies is the chairman of Boies Schiller Flexner LLP and one of the most famous lawyers in America (Bush v. Gore, US v. Microsoft). He had legal relationships touching both Epstein and victims at different times. His firm hired Black Cube — a private intelligence firm founded by former Mossad and CIA operatives — to investigate and discredit Harvey Weinstein's accusers, demonstrating the overlap between elite legal defense and intelligence tradecraft.",
+            evidence:"Legal representation documented in court filings. Black Cube hiring documented in Ronan Farrow's reporting. Conflict of interest spanning both sides of Epstein-related litigation. Boies Schiller involvement in Maxwell-adjacent matters.",
+            link:"The same lawyer who fought for justice in Bush v. Gore hired Israeli spies to intimidate rape victims. The legal system doesn't protect victims — it protects whoever can pay."},
+
+        {id:"barr_d",label:"Donald Barr",type:"center",radius:15,
+            agency:"DALTON SCHOOL / OSS",role:"OSS Officer · Headmaster · Hired Epstein",status:"DECEASED (2004)",
+            intelRole:"Office of Strategic Services (OSS) officer — the World War II predecessor to the CIA. As headmaster of the Dalton School, he hired 20-year-old Jeffrey Epstein, a college dropout with no degree, to teach calculus and physics to the children of New York's elite. This hire is the origin point of Epstein's access to the upper class.",
+            epsteinLink:"Hired Epstein at Dalton School in 1974 despite Epstein having no college degree. Dalton's student body included the children of New York's wealthiest families. Father of future AG Bill Barr.",
+            significance:"An intelligence officer placing a young man with no qualifications into the most elite prep school in New York is consistent with a recruitment pattern. This is how intelligence agencies create assets — by giving them access and watching what they do with it.",
+            desc:"Donald Barr served in the Office of Strategic Services (OSS) during World War II — the predecessor organization to the CIA. He later became headmaster of the Dalton School, one of the most elite private schools in Manhattan. In 1974, he hired 20-year-old Jeffrey Epstein — a college dropout from Coney Island with no degree — to teach calculus and physics. Dalton's students included the children of New York's financial and social elite. This position gave Epstein his first access to the world he would later exploit. Donald Barr also wrote a science fiction novel, 'Space Relations' (1973), about a planet where the elite kidnap and sexually enslave people. His son William Barr would later serve as US Attorney General during Epstein's death in federal custody.",
+            evidence:"OSS service documented. Dalton School headmaster confirmed. Epstein hire confirmed (no degree). 'Space Relations' novel (1973) with sexual slavery plot. Father of AG Bill Barr. Epstein's Dalton position gave him access to Bear Stearns (parent of Dalton student hired him).",
+            link:"The first domino. An intelligence officer hired a nobody into the elite. That nobody built a sexual blackmail empire. The intelligence officer's son oversaw the prison where it all ended. Coincidence requires faith."},
+
+        {id:"acosta",label:"Alexander Acosta",type:"center",radius:17,
+            agency:"US DEPARTMENT OF LABOR / SDFL",role:"US Attorney · Labor Secretary · NPA Signatory",status:"RESIGNED",
+            intelRole:"As US Attorney for Southern District of Florida, signed the 2008 Non-Prosecution Agreement that gave Epstein a 13-month county jail sentence with work release and immunized all co-conspirators. Later told the Trump transition team that Epstein 'belonged to intelligence' and to 'leave it alone.' Appointed Labor Secretary by Trump despite his role in the NPA.",
+            epsteinLink:"Signed the NPA. Told Trump transition team Epstein 'belonged to intelligence.' Appointed Labor Secretary. Resigned July 2019 after Epstein re-arrest.",
+            significance:"Acosta's 'belonged to intelligence' statement is the closest any US official has come to confirming Epstein was a protected intelligence asset. He was rewarded with a cabinet position.",
+            desc:"Alexander Acosta served as US Attorney for the Southern District of Florida when his office negotiated the 2008 Non-Prosecution Agreement with Epstein's defense team. The NPA gave Epstein a 13-month county jail sentence with 12 hours/day work release, required registration as a sex offender, and — critically — granted immunity to all named and unnamed co-conspirators. The deal was later ruled to have violated the Crime Victims' Rights Act because victims were not notified. During the Trump transition, Acosta reportedly told the vetting team that he had been told Epstein 'belonged to intelligence' and to 'leave it alone.' Trump appointed Acosta as Secretary of Labor in 2017. Acosta resigned in July 2019 after Epstein's re-arrest brought renewed scrutiny to the NPA.",
+            evidence:"NPA document signed by Acosta. 'Belonged to intelligence' statement reported by Vicky Ward. Crime Victims' Rights Act violation ruling by Judge Marra. Resigned July 2019. Trump appointment despite NPA role.",
+            link:"The prosecutor said Epstein 'belonged to intelligence' and was told to back off. Then he signed the deal that freed everyone. Then he got a cabinet position."},
+
+        {id:"barr_w",label:"William Barr",type:"center",radius:18,
+            agency:"US DEPARTMENT OF JUSTICE",role:"Attorney General · Oversaw Prison During Death",status:"NAMED IN FILES",
+            intelRole:"US Attorney General during Epstein's death at MCC New York on August 10, 2019. His father Donald Barr hired Epstein at Dalton School. Previously served as AG under George H.W. Bush. Oversaw the Bureau of Prisons when cameras failed and guards fell asleep.",
+            epsteinLink:"AG during Epstein death. Father hired Epstein. Oversaw BOP. Previously worked at CIA during college. Kirkland & Ellis connection (same firm as Acosta and Starr).",
+            significance:"The Attorney General whose father gave Epstein his start oversaw the prison where Epstein died under impossible circumstances. He declared it a suicide before any investigation was complete.",
+            desc:"William Barr served as US Attorney General under Trump when Jeffrey Epstein was found dead in his cell at the Metropolitan Correctional Center on August 10, 2019. His father, Donald Barr, had hired Epstein at the Dalton School in 1974. Barr previously worked at the CIA during college and served as AG under George H.W. Bush. Under his oversight of the Bureau of Prisons, both cameras outside Epstein's cell malfunctioned, both guards assigned to check on Epstein fell asleep and falsified records, and Epstein — who had been on suicide watch — was taken off watch days before his death. Barr declared Epstein's death a suicide before the investigation concluded.",
+            evidence:"AG during Epstein death. Father hired Epstein at Dalton. CIA employment during college. Cameras failed. Guards slept. Suicide watch removed. Declared suicide pre-investigation. Kirkland & Ellis ties.",
+            link:"His father hired Epstein. He oversaw the prison where Epstein died. The cameras broke. The guards slept. He called it suicide before the investigation started."},
+
+        {id:"robert_maxwell",label:"Robert Maxwell",type:"center",radius:20,
+            agency:"MOSSAD / KGB / MI6 / MAXWELL COMMUNICATIONS",role:"Media Baron · Triple Agent · Ghislaine's Father",status:"DECEASED (1991)",
+            intelRole:"Confirmed intelligence asset for Mossad, KGB, and MI6 simultaneously. Built a media empire used as cover for intelligence operations. His death in 1991 — falling from his yacht, the Lady Ghislaine — preceded the collapse of his financial empire and the revelation that he had looted £440M from employee pension funds.",
+            epsteinLink:"Father of Ghislaine Maxwell. Ari Ben-Menashe identified Robert Maxwell as the person who introduced Epstein to Israeli intelligence. The Maxwell-Epstein-Mossad pipeline is the foundational intelligence connection of the entire network.",
+            significance:"Robert Maxwell is the origin of the intelligence architecture. Without his Mossad connections, there is no Epstein intelligence operation. His daughter inherited both his social network and his operational role.",
+            desc:"Robert Maxwell (born Ján Ludvík Hyman Binyamin Hoch) was a Czech-born British media baron who built Maxwell Communications Corporation into a global empire. He was confirmed as an asset of Mossad, KGB, and MI6 — a triple agent operating across Cold War lines. He used his media properties as cover for intelligence operations and maintained relationships with heads of state globally. He died on November 5, 1991, after falling from his yacht (named Lady Ghislaine) near the Canary Islands. His death was ruled accidental drowning, though murder and suicide theories persist. After his death, it emerged he had stolen approximately £440 million from his companies' pension funds. He received a state funeral in Israel attended by Israeli intelligence officials. Ari Ben-Menashe, a former Israeli military intelligence officer, has publicly stated that Maxwell recruited Epstein into Mossad operations.",
+            evidence:"Confirmed Mossad asset (multiple intelligence sources). KGB asset (Mitrokhin Archive). MI6 connections documented. State funeral in Israel. £440M pension theft. Ben-Menashe testimony on Epstein recruitment. Lady Ghislaine yacht death.",
+            link:"A confirmed triple agent for Mossad, KGB, and MI6 who recruited Epstein into intelligence. Given a state funeral in Israel. His daughter continued the operation."},
+
+        {id:"eva_dubin",label:"Eva Dubin",type:"suspicious",radius:14,
+            agency:"MODELING / PHILANTHROPY",role:"Former Model · Epstein Ex-Girlfriend · Dubin Family",status:"NAMED IN FILES",
+            intelRole:"Swedish former model and physician who dated Epstein before marrying hedge fund billionaire Glenn Dubin. Maintained close relationship with Epstein after marriage. Allowed Epstein unsupervised access to their children according to court documents.",
+            epsteinLink:"Dated Epstein. Married Glenn Dubin. Continued Epstein relationship post-marriage. Court documents indicate Epstein had unsupervised access to their children.",
+            significance:"A former girlfriend who maintained the relationship after marriage and allegedly allowed a known predator access to her own children. This suggests either extraordinary naivety or a deeper entanglement.",
+            desc:"Eva Andersson-Dubin is a Swedish-born former model and physician who dated Jeffrey Epstein before marrying hedge fund billionaire Glenn Dubin. She and her husband maintained an unusually close relationship with Epstein for years after. Court documents from the Virginia Giuffre litigation revealed that Epstein had unsupervised access to the Dubin children. A former household employee provided testimony about the nature of the ongoing relationship.",
+            evidence:"Dating history documented. Continued post-marriage relationship. Court documents on child access. Household employee testimony. Named in Giuffre litigation.",
+            link:"She dated the predator, married a billionaire, and let the predator near her children. That's not a social relationship."},
+
+        {id:"dubin",label:"Glenn Dubin",type:"suspicious",radius:16,
+            agency:"HIGHBRIDGE CAPITAL MANAGEMENT",role:"Hedge Fund Billionaire",status:"NAMED IN FILES",networth:"$2.9B",
+            intelRole:"Hedge fund billionaire whose wife dated Epstein. Named by Virginia Giuffre under oath. Household employee Rinaldo Rizzo provided testimony about Epstein's role in the Dubin household. Maintained relationship with Epstein through and after conviction.",
+            epsteinLink:"Named by Giuffre under oath. Wife's ex-boyfriend was Epstein. Epstein had access to Dubin home and children per court documents. Rizzo testimony. Post-conviction relationship maintained.",
+            significance:"Named under oath by a trafficking victim. His household employee corroborated the relationship. Yet no investigation was ever opened.",
+            desc:"Glenn Dubin is the co-founder of Highbridge Capital Management, a major hedge fund. His wife Eva previously dated Epstein. Virginia Giuffre named Dubin under oath as someone she was directed to have sexual contact with. Rinaldo Rizzo, a former Dubin household employee, provided testimony about Epstein sending a young woman to the Dubin residence. The Dubins maintained their relationship with Epstein after his 2008 conviction.",
+            evidence:"Named under oath by Giuffre. Rizzo employee testimony. Post-conviction relationship. Eva Dubin dating history. Court documents on Epstein access to Dubin children.",
+            link:"Named under oath. Employee corroborated. Never investigated."},
+
+        {id:"nader",label:"George Nader",type:"center",radius:16,
+            agency:"MIDDLE EAST BACKCHANNEL",role:"Convicted Pedophile · UAE-Saudi-Trump Backchannel",status:"CONVICTED — 10yr sentence",
+            intelRole:"Lebanese-American businessman who served as backchannel between the UAE, Saudi Arabia, and the Trump campaign/administration. Key Mueller probe witness. Convicted of possessing child pornography and transporting a minor for sex. Previous 1991 child pornography conviction. Connected Bannon, Barrack, MBS, and Trump orbit.",
+            epsteinLink:"Operated in the same nexus of intelligence, politics, and child exploitation. Mueller probe revealed his role as Middle East backchannel. His conviction profile — a repeat child sex offender operating at the highest levels of international diplomacy — mirrors the Epstein pattern of protected predators.",
+            significance:"A twice-convicted pedophile served as the primary diplomatic backchannel between Gulf states and the US presidency. His continued access despite known criminal history demonstrates the same institutional protection pattern as Epstein.",
+            desc:"George Nader is a Lebanese-American businessman who served as a key backchannel between the United Arab Emirates, Saudi Arabia, and the Trump campaign and administration. He was a key cooperating witness in the Mueller investigation. He was convicted in 1991 of transporting child pornography. Despite this conviction, he maintained access to heads of state, intelligence services, and the White House. In 2020, he was sentenced to 10 years in federal prison for possessing child pornography and transporting a 14-year-old boy from Europe for sex.",
+            evidence:"Mueller probe testimony. UAE-Saudi backchannel role documented. 1991 child pornography conviction. 2020 conviction (10 years). Connected to Bannon, Barrack, MBS. Continued government access despite conviction.",
+            link:"A twice-convicted child sex offender was the primary diplomatic channel between Gulf monarchies and the American presidency. He had more access to power after his first conviction than before it."},
+
+        {id:"comey",label:"James Comey",type:"possibly",radius:15,
+            agency:"FEDERAL BUREAU OF INVESTIGATION",role:"Former FBI Director",status:"NAMED IN FILES",
+            desc:"FBI Director 2013-2017. FBI had oversight of Epstein investigation. Daughter Maurene Comey was a prosecutor on the SDNY Epstein case.",
+            evidence:"FBI investigation oversight. Daughter on SDNY prosecution team.",
+            link:"The FBI director whose daughter prosecuted the case his agency had been investigating for years."},
+
+        // ═══════════════════════════════════════════════════════
+        // POLITICAL FIGURES
+        // ═══════════════════════════════════════════════════════
+
+        {id:"trump",label:"Donald Trump",type:"suspicious",radius:24,
+            agency:"TRUMP ORGANIZATION / US PRESIDENCY",role:"Real Estate · US President · Mar-a-Lago",status:"NAMED IN FILES",networth:"$2.6B",
+            intelRole:"Known Epstein associate from early 1980s through mid-2000s. Virginia Giuffre was recruited from Mar-a-Lago. 1992 video shows Trump and Epstein partying together at Mar-a-Lago with cheerleaders.",
+            epsteinLink:"1992 video. 2002 NY Magazine quote: 'He likes beautiful women as much as I do, and many of them are on the younger side.' Address book entry with 14 phone numbers. Giuffre recruited from Mar-a-Lago. Fell out mid-2000s reportedly over Palm Beach real estate dispute. Appointed Acosta as Labor Secretary. AG Barr oversaw prison during Epstein death.",
+            significance:"Trump's Epstein connections span decades. His appointment of Acosta (who gave Epstein the NPA) and Barr (whose father hired Epstein) to cabinet positions places Epstein-connected figures at the highest levels of the DOJ.",
+            desc:"Donald Trump and Jeffrey Epstein were social associates in New York and Palm Beach from the early 1980s through the mid-2000s. A 1992 video shows them partying together at Mar-a-Lago. In 2002, Trump told New York Magazine: 'I've known Jeff for fifteen years. Terrific guy. He's a lot of fun to be with. It is even said that he likes beautiful women as much as I do, and many of them are on the younger side.' Virginia Giuffre was recruited into Epstein's operation while working as a locker room attendant at Mar-a-Lago. Trump and Epstein reportedly fell out in the mid-2000s over a Palm Beach real estate dispute. Trump later appointed Alexander Acosta — who gave Epstein the NPA — as Labor Secretary.",
+            evidence:"1992 party video. 2002 NY Magazine quote. Giuffre recruited from Mar-a-Lago. Address book with 14 numbers. Acosta appointment. Barr appointment. Palm Beach real estate dispute.",
+            link:"His resort was the recruitment site. His Labor Secretary signed the sweetheart deal. His AG oversaw the prison death. His address was listed 14 times in the black book."},
+
+        {id:"clinton",label:"Bill Clinton",type:"suspicious",radius:21,
+            agency:"US PRESIDENCY / CLINTON FOUNDATION",role:"US President · 26+ Flights",status:"NAMED IN FILES",
+            intelRole:"26+ documented flights on Epstein's Boeing 727. Virginia Giuffre stated she saw Clinton on Epstein's private island. Secret Service detail reportedly declined on some flights.",
+            epsteinLink:"26+ flights on Lolita Express per pilot logs. Giuffre island statement. Epstein visited Clinton White House. Secret Service detail declined on some trips.",
+            significance:"A sitting US president flew 26 times on a convicted sex trafficker's private plane, sometimes without Secret Service protection. No investigation has ever been opened.",
+            desc:"Bill Clinton took at least 26 documented flights on Epstein's Boeing 727, known as the 'Lolita Express,' according to pilot flight logs. Virginia Giuffre stated under oath that she saw Clinton on Epstein's private island. Clinton's Secret Service protection was reportedly declined on some flights. Epstein visited the Clinton White House. Clinton has acknowledged flights but denied visiting the island or having knowledge of any criminal activity.",
+            evidence:"26+ flights in pilot logs. Giuffre island statement. Secret Service records showing declined protection. White House visitor logs. Epstein's post-conviction comments about Clinton friendship.",
+            link:"26 flights. No Secret Service on some trips. A victim saw him on the island. No investigation."},
+
+        {id:"andrew",label:"Prince Andrew",type:"suspicious",radius:20,
+            agency:"BRITISH ROYAL FAMILY",role:"Duke of York · Named by Victim",status:"SETTLED SUIT — stripped of titles",
+            intelRole:"Photographed with arm around 17-year-old Virginia Giuffre at Maxwell's London home. Named under oath as direct participant in abuse. Settled civil suit for reported £12M. Stripped of military titles and royal patronages.",
+            epsteinLink:"Introduced by Maxwell. Photo with Giuffre (age 17). Named under oath. Flight logs. Stayed at Epstein properties. £12M settlement.",
+            significance:"A member of the British royal family was photographed with a trafficking victim, named under oath, and paid £12M to settle rather than face trial. The monarchy's institutional response was damage control, not accountability.",
+            desc:"Prince Andrew, Duke of York, was introduced to Epstein by Ghislaine Maxwell. He was photographed with his arm around 17-year-old Virginia Giuffre at Maxwell's London townhouse. Giuffre named Andrew under oath as having sexually abused her on multiple occasions. Andrew gave a disastrous BBC interview in which he denied the allegations and claimed he could not sweat. He settled Giuffre's civil lawsuit for a reported £12 million and was stripped of his military titles and royal patronages by Queen Elizabeth II.",
+            evidence:"Photo with Giuffre (age 17). Named under oath. £12M settlement. Flight logs. BBC interview. Stripped of titles. Maxwell introduction documented.",
+            link:"Photographed. Named under oath. Paid £12M. And still never faced criminal charges in any jurisdiction."},
+
+        {id:"barak",label:"Ehud Barak",type:"suspicious",radius:24,
+            agency:"ISRAELI GOVERNMENT / IDF",role:"Former PM · Defense Minister · Carbyne911",status:"NAMED IN FILES",networth:"$10M+",
+            intelRole:"Former Israeli Prime Minister and Defense Minister. 36+ documented visits to Epstein's NYC townhouse. Photographed entering and shielding his face. Received $2.3M from Wexner Foundation and $5M from Epstein-linked fund. Co-invested in Carbyne911 surveillance startup with Epstein funding.",
+            epsteinLink:"36+ visits photographed. $2.3M Wexner Foundation. $5M Epstein fund. Carbyne911 co-investment. Named by Giuffre.",
+            significance:"A former head of Israeli military intelligence visiting a sex trafficker's home 36 times while receiving millions from Epstein-linked entities. The Carbyne911 connection links Epstein to surveillance technology. This is the state-intelligence nexus made visible.",
+            desc:"Ehud Barak served as Israeli Prime Minister (1999-2001) and Defense Minister (2007-2013), with direct oversight of Israeli military intelligence. He was photographed at least 36 times entering Epstein's Manhattan townhouse, sometimes shielding his face. He received $2.3M from the Wexner Foundation and $5M from a fund connected to Epstein. He co-invested with Epstein in Carbyne911, a surveillance technology startup. Virginia Giuffre named Barak in her depositions.",
+            evidence:"36+ visits photographed by press. $2.3M Wexner Foundation documented. $5M Epstein fund. Carbyne911 investment records. Giuffre deposition naming. Photographed with young women at townhouse.",
+            link:"Thirty-six visits to a sex trafficker's home by a man who ran Israeli military intelligence. Millions in payments. A joint investment in surveillance tech. This is not a social acquaintance."},
+
+        {id:"mitchell",label:"George Mitchell",type:"suspicious",radius:17,
+            agency:"US SENATE",role:"Senate Majority Leader",status:"NAMED IN SUIT",
+            intelRole:"Former US Senate Majority Leader named by Virginia Giuffre under oath.",
+            desc:"Named by Giuffre in sworn deposition.",evidence:"Sworn deposition.",
+            link:"A Senate Majority Leader named under oath by a trafficking victim. No investigation opened."},
+
+        {id:"richardson",label:"Bill Richardson",type:"suspicious",radius:15,
+            agency:"STATE OF NEW MEXICO / DOE",role:"Governor · Energy Secretary",status:"DECEASED (2023)",
+            intelRole:"Former New Mexico Governor named by Giuffre. Epstein's Zorro Ranch was in New Mexico.",
+            desc:"Former Governor named under oath by Giuffre. Epstein operated Zorro Ranch in New Mexico during Richardson's governorship.",
+            evidence:"Named in sworn deposition. Zorro Ranch in his state.",
+            link:"The governor of the state where Epstein had a ranch, named under oath. Died before any investigation."},
+
+        {id:"blair",label:"Tony Blair",type:"suspicious",radius:15,
+            agency:"UK GOVERNMENT",role:"Former UK Prime Minister",status:"NAMED IN FILES",
+            desc:"Met with Epstein after conviction. Named in contact files.",evidence:"Named in contact files. Post-conviction meetings.",
+            link:"Another head of government in the contact book."},
+
+        {id:"mandelson",label:"Peter Mandelson",type:"suspicious",radius:17,
+            agency:"UK GOVERNMENT",role:"Former Cabinet Minister · EU Commissioner",status:"NAMED IN FILES",
+            desc:"Photographed with Epstein. Visited Epstein's island per flight logs.",
+            evidence:"Photographed. Flight logs. Island visit.",
+            link:"Senior UK political figure with documented island visits."},
+
+        {id:"sultan_brunei",label:"Sultan of Brunei",type:"suspicious",radius:17,
+            agency:"BRUNEI",role:"Head of State",status:"NAMED IN FILES",
+            desc:"Documented trafficking allegations in Marketic lawsuit (1997). Appears in Epstein files.",
+            evidence:"Marketic lawsuit 1997. Named in Epstein contact files.",
+            link:"A head of state with independent trafficking allegations in the same network."},
+
+        {id:"sultan_ahmed",label:"Sultan bin Ahmed",type:"suspicious",radius:13,
+            agency:"UAE",role:"UAE Royal",status:"NAMED IN FILES",
+            desc:"UAE royal named in Epstein files.",evidence:"Named in contact files."},
+
+        {id:"ferguson",label:"Sarah Ferguson",type:"suspicious",radius:15,
+            agency:"BRITISH ROYAL FAMILY",role:"Duchess of York",status:"NAMED IN FILES",
+            desc:"Accepted £15,000 from Epstein funneled through Prince Andrew after conviction.",
+            evidence:"£15K payment documented post-conviction.",
+            link:"Royalty accepting money from a convicted sex offender."},
+
+        {id:"mette_marit",label:"Crown Princess Mette-Marit",type:"suspicious",radius:15,
+            agency:"NORWEGIAN ROYAL FAMILY",role:"Norwegian Crown Princess",status:"NAMED IN FILES",
+            desc:"Met Epstein multiple times after his 2008 conviction.",
+            evidence:"Post-conviction meetings documented.",link:"European royalty maintaining post-conviction contact."},
+
+        {id:"lajcak",label:"Miroslav Lajcak",type:"suspicious",radius:13,
+            agency:"UNITED NATIONS",role:"UN General Assembly President",status:"NAMED IN FILES",
+            desc:"UN General Assembly President named in files.",evidence:"Named in contact files."},
+
+        {id:"kissinger",label:"Henry Kissinger",type:"possibly",radius:17,
+            agency:"US STATE DEPARTMENT",role:"Former Secretary of State",status:"DECEASED (2023)",
+            desc:"Listed in Epstein's black book. Cold War intelligence figure.",
+            evidence:"Listed in black book.",link:"The architect of Cold War foreign policy in a sex trafficker's contact book."},
+
+        {id:"king_charles",label:"King Charles III",type:"possibly",radius:20,
+            agency:"BRITISH ROYAL FAMILY",role:"King of United Kingdom",status:"NAMED IN FILES",
+            desc:"Brother Prince Andrew's Epstein connections. Close friendship with Jimmy Savile documented through FOI correspondence.",
+            evidence:"Andrew connection. Savile correspondence released under FOI.",
+            link:"Connected to both Epstein (through Andrew) and Savile (directly). Two of the most prolific predators of the 20th century."},
+
+        {id:"putin",label:"Vladimir Putin",type:"possibly",radius:20,
+            agency:"RUSSIAN FEDERATION / FSB",role:"President of Russia",status:"NAMED IN FILES",
+            desc:"Robert Maxwell was a confirmed KGB asset. Kompromat pattern consistent with Russian intelligence tradecraft.",
+            evidence:"Maxwell confirmed KGB ties. Kompromat pattern.",
+            link:"Maxwell worked for the KGB. Epstein's operation was a kompromat factory. Russia had institutional access to the product."},
+
+        {id:"mbs",label:"Mohammed bin Salman",type:"possibly",radius:18,
+            agency:"SAUDI ARABIA",role:"Crown Prince",status:"NAMED IN FILES",
+            desc:"Saudi intelligence connections. CIA assessed MBS ordered Khashoggi murder. Nader served as backchannel.",
+            evidence:"CIA assessment on Khashoggi. Nader backchannel.",
+            link:"The crown prince whose backchannel to Trump was a convicted child sex offender."},
+
+        {id:"netanyahu",label:"Benjamin Netanyahu",type:"possibly",radius:18,
+            agency:"STATE OF ISRAEL",role:"Prime Minister",status:"NAMED IN FILES",
+            desc:"Controlled Mossad during Epstein's peak years. Barak connection. Wexner/Mega Group ties.",
+            evidence:"Barak connection. Wexner/Mega Group. Mossad oversight.",
+            link:"The PM who oversaw the intelligence service most linked to the Epstein operation."},
+
+        {id:"lutnick",label:"Howard Lutnick",type:"suspicious",radius:17,
+            agency:"CANTOR FITZGERALD / COMMERCE DEPT",role:"CEO · Commerce Secretary",status:"NAMED IN FILES",networth:"$1.5B",
+            desc:"Emails confirm December 2012 island visit, contradicting public statements.",
+            evidence:"2012 island visit confirmed by emails. Public statements contradicted.",
+            link:"The Commerce Secretary who lied about visiting the island."},
+
+        {id:"burkle",label:"Ron Burkle",type:"suspicious",radius:15,
+            agency:"YUCAIPA COMPANIES",role:"Supermarket Billionaire · Clinton Associate",status:"NAMED IN FILES",networth:"$2B",
+            desc:"Clinton associate named in contact files.",evidence:"Named in contact files. Clinton overlap."},
+
+        {id:"barrack",label:"Tom Barrack",type:"suspicious",radius:15,
+            agency:"COLONY CAPITAL",role:"Trump Inaugural Chair · UAE Agent Charges",status:"NAMED IN FILES",
+            desc:"Trump inaugural committee chair. Charged as unregistered UAE foreign agent (acquitted). Nader connection.",
+            evidence:"Named in files. Nader overlap. UAE agent charges."},
+
+        {id:"bannon",label:"Steve Bannon",type:"suspicious",radius:16,
+            agency:"WHITE HOUSE / BREITBART",role:"Trump Chief Strategist",status:"NAMED IN FILES",
+            desc:"Nader connection via Mueller probe.",evidence:"Nader connection. Mueller probe overlap."},
+
+        // ═══════════════════════════════════════════════════════
+        // INTELLIGENCE
+        // ═══════════════════════════════════════════════════════
+
+        {id:"ben_menashe",label:"Ari Ben-Menashe",type:"suspicious",radius:14,
+            agency:"ISRAELI MILITARY INTELLIGENCE",role:"Former Intelligence Officer · Whistleblower",status:"WHISTLEBLOWER",
+            intelRole:"Former Israeli military intelligence officer who named Robert Maxwell as the person who recruited Epstein into intelligence operations. His testimony provides the clearest public account of the intelligence architecture behind the Epstein network.",
+            desc:"Published intelligence account naming Maxwell-Epstein recruitment chain for Mossad sexual blackmail operations.",
+            evidence:"Published account. Intelligence service background confirmed. Named recruitment chain.",
+            link:"The intelligence officer who told us what Epstein really was."},
+
+        {id:"khashoggi",label:"Adnan Khashoggi",type:"suspicious",radius:15,
+            agency:"SAUDI INTELLIGENCE / ARMS DEALING",role:"Arms Dealer · Iran-Contra",status:"DECEASED (2017)",
+            desc:"Saudi arms dealer. Iran-Contra figure. Robert Maxwell associate.",
+            evidence:"Intelligence ties. Iran-Contra. Maxwell association.",
+            link:"The Saudi arms dealer who connected the intelligence worlds that produced Epstein."},
+
+        {id:"dougan",label:"John Dougan",type:"suspicious",radius:12,
+            agency:"PALM BEACH COUNTY SHERIFF",role:"Former Deputy · Fled to Russia",status:"FLED TO RUSSIA",
+            desc:"Claims to have copied Epstein investigation files. Fled to Russia.",
+            evidence:"Claims possession of investigation files.",
+            link:"A cop who says he has the files, living in Russia."},
+
+        {id:"brennan",label:"John Brennan",type:"possibly",radius:16,
+            agency:"CENTRAL INTELLIGENCE AGENCY",role:"Former CIA Director",status:"NAMED IN FILES",
+            desc:"CIA Director 2013-2017.",evidence:"Named in contact files."},
+
+        {id:"petraeus",label:"David Petraeus",type:"possibly",radius:15,
+            agency:"CIA / US ARMY",role:"Former CIA Director",status:"NAMED IN FILES",
+            desc:"Former CIA Director named in contact files.",evidence:"Named in contact files."},
+
+        {id:"comey",label:"James Comey",type:"possibly",radius:15,
+            agency:"FEDERAL BUREAU OF INVESTIGATION",role:"Former FBI Director",status:"NAMED IN FILES",
+            desc:"FBI had oversight of Epstein investigation.",evidence:"FBI investigation oversight."},
+
+        // ═══════════════════════════════════════════════════════
+        // FINANCE
+        // ═══════════════════════════════════════════════════════
+
+        {id:"gates",label:"Bill Gates",type:"suspicious",radius:19,
+            agency:"MICROSOFT / GATES FOUNDATION",role:"Tech Billionaire · Post-Conviction Meetings",status:"NAMED IN FILES",networth:"$128B",
+            intelRole:"Multiple documented meetings with Epstein 2011-2013, all after conviction. Boris Nikolic named in Epstein's will. Melinda Gates cited Epstein in divorce.",
+            epsteinLink:"Multiple post-conviction meetings at Epstein's townhouse. Flight on Epstein's plane. Nikolic in will. $2M donation to MIT routed through Epstein. Divorce filing cited relationship.",
+            significance:"The world's richest man repeatedly met with a convicted sex offender. What Epstein offered or held over Gates has never been disclosed.",
+            desc:"Bill Gates maintained contact with Epstein years after his 2008 conviction. The relationship extended to plans for Epstein to manage a Gates charitable fund. Gates Foundation chief scientific adviser Boris Nikolic was named as backup executor of Epstein's will without his knowledge. Melinda Gates warned her husband. The Epstein connection was cited in the Gates divorce.",
+            evidence:"Multiple townhouse meetings 2011-2013. Nikolic named in will. Melinda Gates warnings. Divorce proceedings. $2M MIT donation via Epstein. Flight on Epstein plane.",
+            link:"Gates met a convicted sex offender repeatedly, was warned by his wife, and considered giving Epstein control of a fund. What Epstein offered or held over Gates has never been disclosed."},
+
+        {id:"musk",label:"Elon Musk",type:"suspicious",radius:19,
+            agency:"TESLA / SPACEX / X",role:"Tech Billionaire",status:"NAMED IN FILES",networth:"$200B+",
+            desc:"2025 DOJ file release: assistant email requesting island invitation. Christmas Day email exchange. 2014 photo. Ghislaine at Musk event.",
+            evidence:"DOJ files: island invitation email. Christmas Day email. 2014 photograph. Maxwell at Musk event.",
+            link:"Island invitation requests in the DOJ files."},
+
+        {id:"kravis",label:"Henry Kravis",type:"suspicious",radius:15,
+            agency:"KKR & CO",role:"Private Equity Billionaire",status:"NAMED IN FILES",networth:"$10B",
+            desc:"KKR co-founder. Signed Epstein birthday book.",evidence:"Signed birthday book."},
+
+        {id:"david_koch",label:"David Koch",type:"suspicious",radius:14,
+            agency:"KOCH INDUSTRIES",role:"Billionaire Industrialist",status:"DECEASED (2019)",networth:"$42B (at death)",
+            desc:"Signed Epstein birthday book.",evidence:"Signed birthday book."},
+
+        {id:"murdoch",label:"Rupert Murdoch",type:"possibly",radius:18,
+            agency:"NEWS CORP / FOX",role:"Media Mogul",status:"NAMED IN FILES",networth:"$17B",
+            desc:"Listed in black book. Allegations of killing Epstein stories. Robert Maxwell was his direct rival.",
+            evidence:"Black book. Media suppression allegations. Maxwell rivalry.",
+            link:"Controlled media that could have exposed Epstein. Robert Maxwell was his rival. Stories were killed."},
+
+        // ═══════════════════════════════════════════════════════
+        // TECH / ACADEMIA
+        // ═══════════════════════════════════════════════════════
+
+        {id:"joi_ito",label:"Joi Ito",type:"suspicious",radius:16,
+            agency:"MIT MEDIA LAB",role:"Director · Concealed Donations",status:"RESIGNED",
+            desc:"Concealed $7.5M in Epstein donations to MIT. Labeled Epstein as 'anonymous' donor. Exposed by Ronan Farrow. Resigned September 2019.",
+            evidence:"$7.5M concealed donations. Farrow New Yorker exposé. Internal MIT emails. Resigned.",
+            link:"$7.5M in hidden money from a convicted sex offender funneled through MIT."},
+
+        {id:"summers",label:"Larry Summers",type:"suspicious",radius:16,
+            agency:"US TREASURY / HARVARD",role:"Treasury Secretary · Harvard President",status:"NAMED IN FILES",
+            desc:"Harvard accepted $9.1M+ from Epstein. Multiple post-conviction meetings.",
+            evidence:"$9.1M Harvard donations. Post-conviction meetings. Flight logs.",
+            link:"Harvard took $9.1M. Its president met with Epstein after conviction."},
+
+        {id:"hoffman",label:"Reid Hoffman",type:"suspicious",radius:15,
+            agency:"LINKEDIN / GREYLOCK",role:"Tech Billionaire · Introduced Ito to Epstein",status:"NAMED IN FILES",networth:"$2.5B",
+            desc:"Introduced Joi Ito to Epstein. Post-conviction meetings. Fundraiser at Epstein's home.",
+            evidence:"Ito introduction. Post-conviction meetings. Fundraiser at Epstein residence.",
+            link:"Introduced the MIT Media Lab director to a convicted sex offender."},
+
+        {id:"thiel",label:"Peter Thiel",type:"suspicious",radius:17,
+            agency:"PALANTIR / FOUNDERS FUND",role:"Tech Billionaire · CIA-Linked",status:"NAMED IN FILES",networth:"$9.4B",
+            desc:"Named in files. Palantir co-founded with CIA seed money. Investment network overlap.",
+            evidence:"Named in files. Palantir CIA connection. Barak co-investment overlap.",
+            link:"CIA-funded surveillance tech billionaire in the Epstein contact network."},
+
+        {id:"brin",label:"Sergey Brin",type:"suspicious",radius:16,
+            agency:"GOOGLE / ALPHABET",role:"Google Co-Founder",status:"NAMED IN FILES",networth:"$110B",
+            desc:"Named in files. Maxwell social circle overlap.",evidence:"Named in files. Maxwell overlap."},
+
+        {id:"zuckerberg",label:"Mark Zuckerberg",type:"suspicious",radius:16,
+            agency:"META",role:"Meta CEO",status:"NAMED IN FILES",networth:"$170B",
+            desc:"Named in contact files.",evidence:"Named in contact files."},
+
+        {id:"ellison",label:"Larry Ellison",type:"possibly",radius:17,
+            agency:"ORACLE",role:"Oracle Founder",status:"NAMED IN FILES",networth:"$158B",
+            desc:"Epstein visited his private Hawaiian island (Lanai).",evidence:"Lanai visit documented."},
+
+        {id:"nicholas_neg",label:"Nicholas Negroponte",type:"suspicious",radius:15,
+            agency:"MIT MEDIA LAB",role:"Founder · MIT-Epstein Ties",status:"NAMED IN FILES",
+            desc:"MIT Media Lab founder. Part of MIT-Epstein institutional pipeline.",evidence:"MIT-Epstein connection."},
+
+        {id:"minsky",label:"Marvin Minsky",type:"suspicious",radius:14,
+            agency:"MIT",role:"AI Pioneer",status:"DECEASED (2016)",
+            desc:"Virginia Giuffre alleged she was directed to have sex with Minsky on Epstein's island.",
+            evidence:"Giuffre sworn statement.",link:"An AI pioneer, named under oath, on the island."},
+
+        {id:"pinker",label:"Steven Pinker",type:"suspicious",radius:13,
+            agency:"HARVARD",role:"Psychologist",status:"NAMED IN FILES",
+            desc:"Flew on Lolita Express. Introduced to Epstein by Dershowitz.",
+            evidence:"Flight logs. Dershowitz introduction."},
+
+        {id:"chomsky",label:"Noam Chomsky",type:"suspicious",radius:13,
+            agency:"MIT",role:"Linguist",status:"NAMED IN FILES",
+            desc:"Multiple documented meetings with Epstein after conviction.",
+            evidence:"Multiple post-conviction meetings."},
+
+        {id:"krauss",label:"Lawrence Krauss",type:"suspicious",radius:15,
+            agency:"ARIZONA STATE UNIVERSITY",role:"Physicist",status:"NAMED IN FILES",
+            desc:"Traveled with Epstein post-conviction. Publicly defended Epstein. Own misconduct allegations.",
+            evidence:"Post-conviction travel. Public defense. Own allegations."},
+
+        {id:"deepak",label:"Deepak Chopra",type:"suspicious",radius:13,
+            agency:"PERSONAL",role:"Author",status:"NAMED IN FILES",
+            desc:"Named in contact files.",evidence:"Named in contact files."},
+
+        // ═══════════════════════════════════════════════════════
+        // MEDIA / CELEBRITY
+        // ═══════════════════════════════════════════════════════
+
+        {id:"copperfield",label:"David Copperfield",type:"suspicious",radius:15,
+            agency:"ENTERTAINMENT",role:"Illusionist",status:"NAMED IN FILES",
+            desc:"Named by multiple Epstein victims as present at events.",evidence:"Named by Giuffre and others. Flight logs."},
+
+        {id:"woody",label:"Woody Allen",type:"suspicious",radius:15,
+            agency:"ENTERTAINMENT",role:"Director",status:"NAMED IN FILES",
+            desc:"Dinner with Epstein after conviction. Photographed with Maxwell.",evidence:"Post-conviction dinner. Maxwell photographs."},
+
+        {id:"spacey",label:"Kevin Spacey",type:"suspicious",radius:15,
+            agency:"ENTERTAINMENT",role:"Actor",status:"NAMED IN FILES",
+            desc:"Flew on Lolita Express with Clinton per flight logs. Multiple separate assault allegations.",evidence:"Flight logs with Clinton."},
+
+        {id:"tucker",label:"Chris Tucker",type:"suspicious",radius:13,
+            agency:"ENTERTAINMENT",role:"Actor",status:"NAMED IN FILES",
+            desc:"Flew on Lolita Express with Clinton per flight logs.",evidence:"Flight logs."},
+
+        {id:"naomi",label:"Naomi Campbell",type:"suspicious",radius:15,
+            agency:"MODELING",role:"Supermodel · Maxwell Circle",status:"NAMED IN FILES",
+            desc:"Maxwell social circle. Brunel and Briatore connections.",evidence:"Maxwell connection. Brunel/Briatore ties."},
+
+        {id:"branson",label:"Richard Branson",type:"suspicious",radius:16,
+            agency:"VIRGIN GROUP",role:"Billionaire Entrepreneur",status:"NAMED IN FILES",networth:"$3B",
+            desc:"2013 email from Epstein: 'bring your harem.' Advised Gates on reputation rehab.",
+            evidence:"2013 'bring your harem' email. Gates advice.",link:"'Bring your harem' — Epstein's own words."},
+
+        {id:"tisch",label:"Steven Tisch",type:"suspicious",radius:15,
+            agency:"NFL / ENTERTAINMENT",role:"Giants Co-Owner",status:"NAMED IN FILES",
+            desc:"400+ mentions in Epstein files. 'Pro or civilian?' email exchange.",
+            evidence:"400+ file mentions. 'Pro or civilian?' email.",link:"400 mentions. 'Pro or civilian?' — what does that mean?"},
+
+        {id:"wasserman",label:"Casey Wasserman",type:"suspicious",radius:15,
+            agency:"WASSERMAN MEDIA / LA 2028",role:"LA Olympics Head",status:"NAMED IN FILES",
+            desc:"2003 flirtatious emails with Maxwell.",evidence:"2003 Maxwell emails."},
+
+        {id:"mort_z",label:"Mort Zuckerman",type:"suspicious",radius:15,
+            agency:"NY DAILY NEWS / US NEWS",role:"Media Mogul",status:"NAMED IN FILES",
+            desc:"Media mogul named in contact files.",evidence:"Named in contact files."},
+
+        {id:"pritzker",label:"Tom Pritzker",type:"suspicious",radius:15,
+            agency:"HYATT HOTELS",role:"Hyatt Chairman",status:"NAMED IN FILES",networth:"$3.5B",
+            desc:"Extensive documented correspondence in files.",evidence:"Extensive correspondence."},
+
+        {id:"briatore",label:"Flavio Briatore",type:"suspicious",radius:13,
+            agency:"F1 / ENTERTAINMENT",role:"Former F1 Boss",status:"NAMED IN FILES",
+            desc:"Signed Epstein birthday book.",evidence:"Signed birthday book."},
+
+        {id:"ari_emanuel",label:"Ari Emanuel",type:"suspicious",radius:14,
+            agency:"ENDEAVOR / WME",role:"Hollywood Super-Agent",status:"NAMED IN FILES",
+            desc:"Signed Epstein birthday book.",evidence:"Signed birthday book."},
+
+        {id:"stroll",label:"Lawrence Stroll",type:"suspicious",radius:13,
+            agency:"ASTON MARTIN F1",role:"F1 Team Owner",status:"NAMED IN FILES",
+            desc:"Signed Epstein birthday book.",evidence:"Signed birthday book."},
+
+        {id:"blanchett",label:"Cate Blanchett",type:"suspicious",radius:13,
+            agency:"ENTERTAINMENT",role:"Actress",status:"NAMED IN FILES",
+            desc:"Signed Epstein birthday book.",evidence:"Signed birthday book."},
+
+        {id:"christy_turlington",label:"Christy Turlington",type:"suspicious",radius:12,
+            agency:"MODELING",role:"Supermodel",status:"NAMED IN FILES",
+            desc:"Signed Epstein birthday book.",evidence:"Signed birthday book."},
+
+        {id:"itzhak_perlman",label:"Itzhak Perlman",type:"suspicious",radius:12,
+            agency:"MUSIC",role:"Violinist",status:"NAMED IN FILES",
+            desc:"Signed Epstein birthday book.",evidence:"Signed birthday book."},
+    ],
+
+    // ═══════════════════════════════════════════════════════
+    // ALL LINKS
+    // ═══════════════════════════════════════════════════════
+    links: [
+        // Epstein → Core Ring
+        {source:"epstein", target:"maxwell_g", strength:1.0},
+        {source:"epstein", target:"kellen", strength:0.9},
+        {source:"epstein", target:"marcinkova", strength:0.8},
+        {source:"epstein", target:"groff", strength:0.8},
+        {source:"epstein", target:"brunel", strength:0.8},
+        {source:"epstein", target:"wexner", strength:0.9},
+        {source:"epstein", target:"black", strength:0.7},
+        {source:"epstein", target:"staley", strength:0.8},
+        {source:"epstein", target:"dimon", strength:0.5},
+        {source:"epstein", target:"hoffenberg", strength:0.6},
+        {source:"epstein", target:"dershowitz", strength:0.8},
+        {source:"epstein", target:"acosta", strength:0.7},
+        {source:"epstein", target:"starr", strength:0.7},
+        {source:"epstein", target:"boies", strength:0.6},
+        {source:"epstein", target:"barr_d", strength:0.4},
+        {source:"epstein", target:"barr_w", strength:0.5},
+        {source:"epstein", target:"robert_maxwell", strength:0.7},
+        {source:"epstein", target:"eva_dubin", strength:0.5},
+        {source:"epstein", target:"dubin", strength:0.6},
+        {source:"epstein", target:"nader", strength:0.4},
+        {source:"epstein", target:"casablancas", strength:0.5},
+
+        // Epstein → Politics
+        {source:"epstein", target:"trump", strength:0.7},
+        {source:"epstein", target:"clinton", strength:0.8},
+        {source:"epstein", target:"andrew", strength:0.7},
+        {source:"epstein", target:"barak", strength:0.7},
+        {source:"epstein", target:"mitchell", strength:0.5},
+        {source:"epstein", target:"richardson", strength:0.5},
+        {source:"epstein", target:"blair", strength:0.4},
+        {source:"epstein", target:"mandelson", strength:0.7},
+        {source:"epstein", target:"sultan_brunei", strength:0.4},
+        {source:"epstein", target:"sultan_ahmed", strength:0.3},
+        {source:"epstein", target:"ferguson", strength:0.4},
+        {source:"epstein", target:"mette_marit", strength:0.5},
+        {source:"epstein", target:"lajcak", strength:0.3},
+        {source:"epstein", target:"kissinger", strength:0.5},
+        {source:"epstein", target:"lutnick", strength:0.6},
+        {source:"epstein", target:"burkle", strength:0.4},
+        {source:"epstein", target:"barrack", strength:0.5},
+        {source:"epstein", target:"bannon", strength:0.5},
+        {source:"epstein", target:"king_charles", strength:0.4},
+        {source:"epstein", target:"putin", strength:0.3},
+        {source:"epstein", target:"mbs", strength:0.3},
+        {source:"epstein", target:"netanyahu", strength:0.3},
+
+        // Epstein → Finance
+        {source:"epstein", target:"gates", strength:0.7},
+        {source:"epstein", target:"musk", strength:0.6},
+        {source:"epstein", target:"kravis", strength:0.4},
+        {source:"epstein", target:"david_koch", strength:0.4},
+        {source:"epstein", target:"branson", strength:0.6},
+        {source:"epstein", target:"ellison", strength:0.4},
+
+        // Epstein → Tech/Academia
+        {source:"epstein", target:"joi_ito", strength:0.6},
+        {source:"epstein", target:"summers", strength:0.5},
+        {source:"epstein", target:"hoffman", strength:0.5},
+        {source:"epstein", target:"thiel", strength:0.6},
+        {source:"epstein", target:"brin", strength:0.4},
+        {source:"epstein", target:"zuckerberg", strength:0.4},
+        {source:"epstein", target:"nicholas_neg", strength:0.4},
+        {source:"epstein", target:"minsky", strength:0.4},
+        {source:"epstein", target:"pinker", strength:0.3},
+        {source:"epstein", target:"chomsky", strength:0.3},
+        {source:"epstein", target:"krauss", strength:0.5},
+        {source:"epstein", target:"deepak", strength:0.3},
+
+        // Epstein → Media/Celebrity
+        {source:"epstein", target:"copperfield", strength:0.5},
+        {source:"epstein", target:"woody", strength:0.4},
+        {source:"epstein", target:"spacey", strength:0.4},
+        {source:"epstein", target:"tucker", strength:0.3},
+        {source:"epstein", target:"naomi", strength:0.3},
+        {source:"epstein", target:"tisch", strength:0.6},
+        {source:"epstein", target:"wasserman", strength:0.4},
+        {source:"epstein", target:"mort_z", strength:0.4},
+        {source:"epstein", target:"pritzker", strength:0.5},
+        {source:"epstein", target:"briatore", strength:0.4},
+        {source:"epstein", target:"ari_emanuel", strength:0.4},
+        {source:"epstein", target:"stroll", strength:0.3},
+
+        // Epstein → Intelligence
+        {source:"epstein", target:"ben_menashe", strength:0.3},
+        {source:"epstein", target:"khashoggi", strength:0.4},
+        {source:"epstein", target:"dougan", strength:0.2},
+        {source:"epstein", target:"brennan", strength:0.3},
+        {source:"epstein", target:"petraeus", strength:0.3},
+        {source:"epstein", target:"murdoch", strength:0.4},
+
+        // Maxwell connections
+        {source:"maxwell_g", target:"andrew", strength:0.7},
+        {source:"maxwell_g", target:"brunel", strength:0.7},
+        {source:"maxwell_g", target:"naomi", strength:0.5},
+        {source:"maxwell_g", target:"woody", strength:0.4},
+        {source:"maxwell_g", target:"wasserman", strength:0.4},
+        {source:"maxwell_g", target:"brin", strength:0.4},
+        {source:"maxwell_g", target:"casablancas", strength:0.5},
+        {source:"maxwell_g", target:"minsky", strength:0.4},
+        {source:"maxwell_g", target:"ferguson", strength:0.4},
+        {source:"maxwell_g", target:"robert_maxwell", strength:1.0},
+        {source:"maxwell_g", target:"kellen", strength:0.7},
+        {source:"maxwell_g", target:"marcinkova", strength:0.6},
+        {source:"maxwell_g", target:"groff", strength:0.6},
+
+        // Core ring internal
+        {source:"eva_dubin", target:"dubin", strength:0.9},
+        {source:"kellen", target:"marcinkova", strength:0.5},
+        {source:"kellen", target:"groff", strength:0.5},
+        {source:"brunel", target:"casablancas", strength:0.6},
+        {source:"staley", target:"dimon", strength:0.5},
+        {source:"acosta", target:"dershowitz", strength:0.5},
+        {source:"starr", target:"dershowitz", strength:0.8},
+        {source:"starr", target:"acosta", strength:0.6},
+        {source:"boies", target:"dershowitz", strength:0.5},
+        {source:"boies", target:"maxwell_g", strength:0.4},
+        {source:"barr_w", target:"barr_d", strength:0.9},
+        {source:"barr_w", target:"acosta", strength:0.5},
+        {source:"robert_maxwell", target:"ben_menashe", strength:0.6},
+        {source:"robert_maxwell", target:"khashoggi", strength:0.5},
+        {source:"wexner", target:"barak", strength:0.5},
+
+        // Political cross-links
+        {source:"clinton", target:"spacey", strength:0.4},
+        {source:"clinton", target:"tucker", strength:0.4},
+        {source:"clinton", target:"burkle", strength:0.5},
+        {source:"starr", target:"clinton", strength:0.5},
+        {source:"trump", target:"lutnick", strength:0.4},
+        {source:"trump", target:"bannon", strength:0.5},
+        {source:"trump", target:"barrack", strength:0.5},
+        {source:"trump", target:"nader", strength:0.3},
+        {source:"barr_w", target:"trump", strength:0.5},
+        {source:"andrew", target:"ferguson", strength:0.5},
+        {source:"king_charles", target:"andrew", strength:1.0},
+        {source:"king_charles", target:"ferguson", strength:0.7},
+        {source:"mandelson", target:"blair", strength:0.6},
+        {source:"murdoch", target:"trump", strength:0.6},
+        {source:"murdoch", target:"blair", strength:0.5},
+        {source:"murdoch", target:"king_charles", strength:0.4},
+        {source:"murdoch", target:"robert_maxwell", strength:0.7},
+
+        // Intelligence cross-links
+        {source:"putin", target:"robert_maxwell", strength:0.6},
+        {source:"putin", target:"mbs", strength:0.4},
+        {source:"mbs", target:"khashoggi", strength:0.7},
+        {source:"mbs", target:"nader", strength:0.6},
+        {source:"mbs", target:"sultan_brunei", strength:0.5},
+        {source:"mbs", target:"trump", strength:0.6},
+        {source:"kissinger", target:"robert_maxwell", strength:0.4},
+        {source:"kissinger", target:"khashoggi", strength:0.5},
+        {source:"comey", target:"barr_w", strength:0.5},
+        {source:"netanyahu", target:"barak", strength:0.7},
+        {source:"netanyahu", target:"murdoch", strength:0.5},
+        {source:"netanyahu", target:"kissinger", strength:0.4},
+        {source:"netanyahu", target:"trump", strength:0.6},
+        {source:"netanyahu", target:"robert_maxwell", strength:0.5},
+        {source:"netanyahu", target:"wexner", strength:0.4},
+
+        // Tech cross-links
+        {source:"hoffman", target:"joi_ito", strength:0.5},
+        {source:"hoffman", target:"zuckerberg", strength:0.4},
+        {source:"hoffman", target:"musk", strength:0.3},
+        {source:"joi_ito", target:"nicholas_neg", strength:0.5},
+        {source:"joi_ito", target:"summers", strength:0.3},
+        {source:"dershowitz", target:"pinker", strength:0.3},
+        {source:"barak", target:"thiel", strength:0.5},
+        {source:"barak", target:"barrack", strength:0.4},
+        {source:"thiel", target:"zuckerberg", strength:0.3},
+        {source:"thiel", target:"musk", strength:0.3},
+        {source:"musk", target:"brin", strength:0.3},
+        {source:"gates", target:"branson", strength:0.4},
+        {source:"ellison", target:"gates", strength:0.4},
+        {source:"ellison", target:"brin", strength:0.3},
+        {source:"ellison", target:"thiel", strength:0.4},
+
+        // Media cross-links
+        {source:"briatore", target:"naomi", strength:0.5},
+        {source:"briatore", target:"stroll", strength:0.4},
+        {source:"christy_turlington", target:"naomi", strength:0.4},
+        {source:"brunel", target:"christy_turlington", strength:0.3},
+    ]
+};
+
+const nodeIds = new Set(graphData.nodes.map(n => n.id));
+graphData.links.forEach((l, i) => {
+    if (!nodeIds.has(l.source)) console.log(`Link ${i}: missing source "${l.source}"`);
+    if (!nodeIds.has(l.target)) console.log(`Link ${i}: missing target "${l.target}"`);
+});

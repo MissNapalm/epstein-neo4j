@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Epstein Network Graph</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;overflow:hidden;color:#1e293b}
+
+/* ── CONTROLS ── */
+#controls{
+  position:fixed;top:16px;left:16px;background:#ffffff;
+  border:1px solid #e2e8f0;border-radius:12px;padding:20px;z-index:10;
+  width:280px;max-height:90vh;overflow-y:auto;
+  box-shadow:0 4px 6px -1px rgba(0,0,0,0.1),0 2px 4px -2px rgba(0,0,0,0.1);
+}
+#controls h1{font-size:16px;color:#0f172a;margin-bottom:4px;font-weight:700}
+#controls .subtitle{font-size:11px;color:#94a3b8;margin-bottom:16px;font-weight:400}
+#controls h2{font-size:10px;color:#64748b;margin:14px 0 6px;text-transform:uppercase;letter-spacing:0.5px;font-weight:600}
+#controls label{display:block;font-size:12px;padding:3px 0;cursor:pointer;color:#475569}
+#controls label:hover{color:#0f172a}
+#search{
+  width:100%;padding:8px 12px;background:#f1f5f9;border:1px solid #e2e8f0;
+  border-radius:8px;color:#1e293b;font-size:13px;margin-bottom:12px;
+  font-family:inherit;outline:none;transition:border-color 0.2s;
+}
+#search:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,0.1)}
+#search::placeholder{color:#94a3b8}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+#controls input[type="range"]{width:100%;accent-color:#6366f1}
+#controls input[type="checkbox"]{accent-color:#6366f1}
+#stats{font-size:11px;color:#94a3b8;margin-top:12px;border-top:1px solid #e2e8f0;padding-top:10px;line-height:1.6}
+
+/* ── CATEGORY BUTTONS ── */
+.cat-buttons{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.cat-btn{
+  padding:5px 10px;border-radius:6px;font-size:10px;font-weight:600;
+  border:1px solid #e2e8f0;background:#f8fafc;color:#64748b;cursor:pointer;
+  transition:all 0.15s;text-transform:uppercase;letter-spacing:0.3px;
+}
+.cat-btn:hover{background:#f1f5f9;color:#334155}
+.cat-btn.active{background:#6366f1;color:#fff;border-color:#6366f1}
+
+/* ── TOOLTIP ── */
+#tooltip{
+  position:fixed;background:#ffffff;border:1px solid #e2e8f0;
+  border-radius:10px;padding:14px;font-size:12px;max-width:380px;
+  pointer-events:none;display:none;z-index:20;line-height:1.6;
+  box-shadow:0 10px 15px -3px rgba(0,0,0,0.1),0 4px 6px -4px rgba(0,0,0,0.1);
+}
+#tooltip .name{font-size:15px;font-weight:700;margin-bottom:4px;color:#0f172a}
+#tooltip .lbl{color:#94a3b8;font-size:10px;text-transform:uppercase;letter-spacing:0.3px;font-weight:600}
+#tooltip .hint{margin-top:8px;color:#94a3b8;font-size:10px;font-style:italic}
+
+/* ── NODE LABELS ── */
+.node-label{font-size:9px;fill:#64748b;pointer-events:none;text-anchor:middle;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-weight:500}
+
+/* ── DOSSIER PANEL ── */
+#dossier{
+  position:fixed;top:0;right:-540px;width:520px;height:100vh;
+  background:#ffffff;border-left:1px solid #e2e8f0;
+  z-index:30;padding:0;transition:right 0.3s cubic-bezier(0.4,0,0.2,1);
+  overflow-y:auto;font-size:13px;
+  box-shadow:-20px 0 60px rgba(0,0,0,0.1);
+}
+#dossier.open{right:0}
+#dossier-header{
+  background:#ffffff;
+  padding:24px 28px 20px;border-bottom:1px solid #e2e8f0;
+  position:sticky;top:0;z-index:2;
+}
+#dossier-close{
+  position:absolute;top:16px;right:20px;background:#f1f5f9;border:none;
+  color:#64748b;font-size:16px;width:36px;height:36px;border-radius:8px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all 0.15s;
+}
+#dossier-close:hover{background:#e2e8f0;color:#0f172a}
+#dossier-name{font-size:24px;font-weight:800;margin-bottom:2px;color:#0f172a}
+#dossier-agency{font-size:11px;color:#64748b;letter-spacing:0.5px;margin-bottom:4px}
+#dossier-role{font-size:13px;color:#475569;margin-bottom:8px}
+#dossier-status{
+  display:inline-block;margin-right:6px;padding:4px 12px;border-radius:6px;
+  font-size:10px;font-weight:700;letter-spacing:0.5px;
+}
+#dossier-networth{
+  display:inline-block;padding:4px 12px;border-radius:6px;
+  font-size:10px;font-weight:600;letter-spacing:0.3px;
+  background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0;
+}
+#dossier-body{padding:24px 28px 48px}
+#dossier-stamp{
+  position:absolute;top:50px;right:24px;
+  font-size:24px;font-weight:900;color:rgba(99,102,241,0.08);
+  transform:rotate(-12deg);letter-spacing:3px;pointer-events:none;
+  text-transform:uppercase;
+}
+.classified-banner{
+  text-align:center;padding:8px;font-size:9px;letter-spacing:2px;font-weight:700;
+  background:#f8fafc;color:#94a3b8;border-bottom:1px solid #e2e8f0;
+}
+
+/* Dossier sections */
+.dossier-section{margin-bottom:24px}
+.dossier-section h3{
+  font-size:11px;text-transform:uppercase;letter-spacing:1px;
+  color:#6366f1;margin-bottom:10px;padding-bottom:6px;
+  border-bottom:2px solid #f1f5f9;font-weight:700;
+  display:flex;align-items:center;gap:6px;
+}
+.dossier-section p{color:#475569;line-height:1.8;font-size:13px}
+.dossier-field{margin-bottom:8px}
+.dossier-field .fl{color:#94a3b8;font-size:10px;text-transform:uppercase;letter-spacing:0.5px;font-weight:600}
+.dossier-field .fv{color:#1e293b;margin-top:2px;font-weight:500}
+
+/* Key quote callout */
+.dossier-callout{
+  background:#fffbeb;border-left:3px solid #f59e0b;padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:12px 0;font-size:12px;color:#92400e;
+  line-height:1.7;
+}
+.dossier-callout.red{background:#fef2f2;border-left-color:#dc2626;color:#991b1b}
+.dossier-callout.blue{background:#eff6ff;border-left-color:#3b82f6;color:#1e40af}
+
+/* Connection list */
+.conn-list{list-style:none;padding:0}
+.conn-list li{
+  padding:10px 12px;margin-bottom:4px;background:#f8fafc;
+  border-radius:8px;border-left:3px solid #e2e8f0;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:all 0.15s;
+}
+.conn-list li:hover{background:#f1f5f9;border-left-color:#6366f1;transform:translateX(2px)}
+.conn-name{color:#1e293b;font-size:12px;font-weight:500}
+.conn-strength{font-size:10px;padding:3px 8px;border-radius:20px;font-weight:700}
+.str-high{background:#fef2f2;color:#dc2626}
+.str-med{background:#fff7ed;color:#ea580c}
+.str-low{background:#f8fafc;color:#94a3b8}
+
+.core-badge{
+  display:inline-block;padding:3px 10px;border-radius:4px;
+  font-size:9px;font-weight:700;letter-spacing:1px;
+  background:#fef2f2;color:#dc2626;border:1px solid #fecaca;
+}
+.threat-badge{
+  display:inline-block;padding:6px 16px;border-radius:8px;
+  font-size:14px;font-weight:800;letter-spacing:1.5px;
+}
+.cat-tag{
+  display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;
+  font-weight:600;background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;
+  margin:2px;
+}
+</style>
+</head>
+<body>
+<div id="controls">
+<h1>Epstein Network</h1>
+<div class="subtitle">Interactive intelligence graph</div>
+<input type="text" id="search" placeholder="Search by name...">
+
+<h2>View</h2>
+<div class="cat-buttons">
+  <button class="cat-btn active" data-cat="all">All</button>
+  <button class="cat-btn" data-cat="core">Core Ring</button>
+  <button class="cat-btn" data-cat="finance">Finance</button>
+  <button class="cat-btn" data-cat="politics">Politics</button>
+  <button class="cat-btn" data-cat="intel">Intelligence</button>
+  <button class="cat-btn" data-cat="tech">Tech</button>
+  <button class="cat-btn" data-cat="media">Media</button>
+</div>
+
+<h2>Filter by Classification</h2>
+<label><input type="checkbox" class="tf" value="center" checked><span class="dot" style="background:#dc2626"></span>Principal Targets</label>
+<label><input type="checkbox" class="tf" value="convicted" checked><span class="dot" style="background:#ea580c"></span>Convicted</label>
+<label><input type="checkbox" class="tf" value="suspicious" checked><span class="dot" style="background:#d97706"></span>Suspicious</label>
+<label><input type="checkbox" class="tf" value="possibly" checked><span class="dot" style="background:#6366f1"></span>Possibly Involved</label>
+
+<h2>Min Link Strength: <span id="sv">0</span></h2>
+<input type="range" id="str" min="0" max="1" step="0.1" value="0">
+
+<h2>Display</h2>
+<label><input type="checkbox" id="labels" checked> Show labels</label>
+<label><input type="checkbox" id="orphans" checked> Show unlinked nodes</label>
+<div id="stats"></div>
+</div>
+
+<div id="tooltip"></div>
+
+<div id="dossier">
+  <div class="classified-banner">NETWORK INTELLIGENCE DOSSIER — RESTRICTED</div>
+  <div id="dossier-header">
+    <button id="dossier-close">✕</button>
+    <div id="dossier-name"></div>
+    <div id="dossier-agency"></div>
+    <div id="dossier-role"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <span id="dossier-status"></span>
+      <span id="dossier-networth"></span>
+    </div>
+    <div id="dossier-stamp"></div>
+  </div>
+  <div id="dossier-body"></div>
+</div>
+
+<svg id="graph"></svg>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="list.js?v=3"></script>
+<script>
+// ═══════════════════════════════════════════════════════
+// CATEGORY DEFINITIONS
+// ═══════════════════════════════════════════════════════
+const categories = {
+  core: [
+    "epstein","maxwell_g","kellen","marcinkova","groff","brunel","casablancas",
+    "wexner","black","staley","dimon","hoffenberg","dershowitz","acosta",
+    "starr","boies","barr_d","barr_w","robert_maxwell","eva_dubin","dubin","nader",
+    "barak","ben_menashe"
+  ],
+  finance: [
+    "epstein","wexner","black","staley","dimon","hoffenberg","kravis","david_koch","burkle",
+    "gates","brin","zuckerberg","thiel","ellison","musk","hoffman","pritzker","branson"
+  ],
+  politics: [
+    "epstein","clinton","trump","andrew","barak","netanyahu","mitchell",
+    "richardson","blair","mandelson","bannon","barrack","nader","mbs",
+    "sultan_brunei","sultan_ahmed","kissinger","lajcak","starr","acosta",
+    "barr_w","king_charles","ferguson","mette_marit","lutnick","putin"
+  ],
+  intel: [
+    "epstein","robert_maxwell","maxwell_g","ben_menashe","khashoggi","dougan",
+    "brennan","petraeus","comey","barr_d","barr_w","nader","barak","netanyahu",
+    "putin","mbs","kissinger","thiel"
+  ],
+  tech: [
+    "epstein","joi_ito","nicholas_neg","minsky","pinker","chomsky","krauss",
+    "summers","deepak","gates","musk","brin","zuckerberg","thiel","ellison","hoffman"
+  ],
+  media: [
+    "epstein","copperfield","woody","spacey","tucker","naomi","branson","tisch",
+    "wasserman","mort_z","briatore","ari_emanuel","murdoch","casablancas","brunel",
+    "stroll","blanchett","christy_turlington","itzhak_perlman"
+  ]
+};
+
+// ═══════════════════════════════════════════════════════
+// COLORS
+// ═══════════════════════════════════════════════════════
+const C={center:"#dc2626",convicted:"#ea580c",suspicious:"#d97706",possibly:"#6366f1"};
+const Clight={center:"#fef2f2",convicted:"#fff7ed",suspicious:"#fffbeb",possibly:"#eef2ff"};
+const Cborder={center:"#fecaca",convicted:"#fed7aa",suspicious:"#fde68a",possibly:"#c7d2fe"};
+const typeLabel={center:"PRINCIPAL TARGET",convicted:"CONVICTED",suspicious:"SUSPICIOUS — UNDER REVIEW",possibly:"POSSIBLY INVOLVED"};
+
+const coreSet = new Set(categories.core);
+
+// ═══════════════════════════════════════════════════════
+// D3 SETUP
+// ═══════════════════════════════════════════════════════
+const W=window.innerWidth,H=window.innerHeight;
+const svg=d3.select("#graph").attr("width",W).attr("height",H);
+const g=svg.append("g");
+svg.call(d3.zoom().scaleExtent([0.1,8]).on("zoom",e=>g.attr("transform",e.transform)));
+
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -5 10 10")
+  .attr("refX",20).attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-5L10,0L0,5").attr("fill","#cbd5e1");
+
+const nodes=graphData.nodes.map(d=>({...d}));
+const links=graphData.links.map(d=>({...d}));
+
+const sim=d3.forceSimulation(nodes)
+  .force("link",d3.forceLink(links).id(d=>d.id).distance(d=>100/(d.strength||0.5)).strength(d=>d.strength||0.5))
+  .force("charge",d3.forceManyBody().strength(d=>-d.radius*20))
+  .force("center",d3.forceCenter(W/2,H/2))
+  .force("collision",d3.forceCollide().radius(d=>d.radius+6))
+  .force("x",d3.forceX(W/2).strength(0.02))
+  .force("y",d3.forceY(H/2).strength(0.02));
+
+let linkEl=g.append("g").selectAll("line").data(links).join("line")
+  .attr("stroke",d=>{const s=d.strength||0.5;return s>=0.8?"#f87171":s>=0.6?"#fb923c":s>=0.4?"#cbd5e1":"#e2e8f0";})
+  .attr("stroke-width",d=>Math.max(0.5,(d.strength||0.5)*3))
+  .attr("stroke-opacity",0.5).attr("marker-end","url(#arr)");
+
+const nodeEl=g.append("g").selectAll("g").data(nodes).join("g")
+  .call(d3.drag()
+    .on("start",(e,d)=>{if(!e.active)sim.alphaTarget(0.3).restart();d.fx=d.x;d.fy=d.y;})
+    .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;})
+    .on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+
+nodeEl.append("circle").attr("r",d=>d.type==="center"?d.radius+8:0)
+  .attr("fill","none").attr("stroke","#fecaca").attr("stroke-width",2).attr("stroke-opacity",0.5);
+nodeEl.append("circle").attr("r",d=>d.radius)
+  .attr("fill",d=>C[d.type]||"#94a3b8")
+  .attr("stroke",d=>coreSet.has(d.id)?"#dc2626":"#ffffff")
+  .attr("stroke-width",d=>coreSet.has(d.id)?3:2)
+  .attr("opacity",0.9).style("cursor","pointer")
+  .attr("filter","drop-shadow(0 1px 2px rgba(0,0,0,0.1))");
+
+let lblEl=g.append("g").selectAll("text").data(nodes).join("text")
+  .attr("class","node-label").attr("dy",d=>d.radius+14).text(d=>d.label);
+
+// ═══════════════════════════════════════════════════════
+// TOOLTIP
+// ═══════════════════════════════════════════════════════
+const tip=d3.select("#tooltip");
+nodeEl.on("mouseover",function(ev,d){
+  const conn=new Set([d.id]);
+  links.forEach(l=>{const s=l.source.id||l.source,t=l.target.id||l.target;if(s===d.id)conn.add(t);if(t===d.id)conn.add(s);});
+  nodeEl.select("circle:last-of-type").attr("opacity",n=>conn.has(n.id)?0.9:0.15);
+  lblEl.attr("opacity",n=>conn.has(n.id)?1:0.1);
+  linkEl.attr("stroke-opacity",l=>{const s=l.source.id||l.source,t=l.target.id||l.target;return(s===d.id||t===d.id)?0.8:0.05;});
+  let h=`<div class="name" style="color:${C[d.type]||'#64748b'}">${d.label}</div>`;
+  if(d.agency)h+=`<div style="font-size:10px;color:#94a3b8;margin-bottom:4px">${d.agency}</div>`;
+  if(d.role)h+=`<div><span class="lbl">Role: </span>${d.role}</div>`;
+  if(d.status)h+=`<div><span class="lbl">Status: </span>${d.status}</div>`;
+  if(coreSet.has(d.id))h+=`<div style="margin-top:4px;color:#dc2626;font-size:10px;font-weight:700">⬤ CORE OPERATIONS RING</div>`;
+  h+=`<div class="hint">Click to open dossier →</div>`;
+  tip.html(h).style("display","block").style("left",(ev.pageX+15)+"px").style("top",(ev.pageY-10)+"px");
+}).on("mousemove",function(ev){
+  tip.style("left",(ev.pageX+15)+"px").style("top",(ev.pageY-10)+"px");
+}).on("mouseout",function(){
+  nodeEl.select("circle:last-of-type").attr("opacity",0.9);
+  lblEl.attr("opacity",1);linkEl.attr("stroke-opacity",0.5);tip.style("display","none");
+});
+
+// ═══════════════════════════════════════════════════════
+// DOSSIER
+// ═══════════════════════════════════════════════════════
+function openDossier(d) {
+  tip.style("display","none");
+  const panel = document.getElementById("dossier");
+  const color = C[d.type] || "#64748b";
+  const light = Clight[d.type] || "#f8fafc";
+  const border = Cborder[d.type] || "#e2e8f0";
+  const isCore = coreSet.has(d.id);
+
+  // Header
+  document.getElementById("dossier-name").textContent = d.label;
+  document.getElementById("dossier-agency").textContent = d.agency || "";
+  document.getElementById("dossier-agency").style.display = d.agency ? "block" : "none";
+  document.getElementById("dossier-role").textContent = d.role || "";
+  document.getElementById("dossier-role").style.display = d.role ? "block" : "none";
+
+  const statusEl = document.getElementById("dossier-status");
+  if (d.status) {
+    statusEl.textContent = d.status;
+    statusEl.style.display = "inline-block";
+    const isDead = (d.status||"").includes("DECEASED") || (d.status||"").includes("DIED");
+    const isConv = (d.status||"").includes("CONVICTED");
+    const isFled = (d.status||"").includes("FLED");
+    const isImm = (d.status||"").includes("IMMUNITY");
+    statusEl.style.background = isDead?"#f1f5f9":isConv?"#fef2f2":isFled?"#fff7ed":isImm?"#fefce8":light;
+    statusEl.style.color = isDead?"#64748b":isConv?"#dc2626":isFled?"#ea580c":isImm?"#ca8a04":color;
+    statusEl.style.border = "1px solid "+(isDead?"#e2e8f0":isConv?"#fecaca":isFled?"#fed7aa":isImm?"#fde68a":border);
+  } else {
+    statusEl.style.display = "none";
+  }
+
+  const nwEl = document.getElementById("dossier-networth");
+  if (d.networth) {
+    nwEl.textContent = d.networth;
+    nwEl.style.display = "inline-block";
+  } else {
+    nwEl.style.display = "none";
+  }
+
+  const stamps = {center:"TARGET",convicted:"CONVICTED",suspicious:"SUSPECT",possibly:"MONITOR"};
+  document.getElementById("dossier-stamp").textContent = stamps[d.type] || "FILE";
+
+  // Body
+  const body = document.getElementById("dossier-body");
+  let html = "";
+
+  // Core badge
+  if (isCore) {
+    html += `<div style="margin-bottom:16px"><span class="core-badge">⬤ CORE OPERATIONS RING</span></div>`;
+  }
+
+  // Intelligence Role (the key summary)
+  if (d.intelRole) {
+    html += `<div class="dossier-section"><h3>Intelligence Assessment</h3>`;
+    html += `<div class="dossier-callout red">${d.intelRole}</div></div>`;
+  }
+
+  // Epstein Link
+  if (d.epsteinLink) {
+    html += `<div class="dossier-section"><h3>Epstein Connection</h3>`;
+    html += `<div class="dossier-callout">${d.epsteinLink}</div></div>`;
+  }
+
+  // Significance
+  if (d.significance) {
+    html += `<div class="dossier-section"><h3>Why This Matters</h3>`;
+    html += `<div class="dossier-callout blue">${d.significance}</div></div>`;
+  }
+
+  // Full description
+  if (d.desc) {
+    html += `<div class="dossier-section"><h3>Summary</h3><p>${d.desc}</p></div>`;
+  }
+
+  // Evidence
+  if (d.evidence) {
+    html += `<div class="dossier-section"><h3>Evidence</h3><p>${d.evidence}</p></div>`;
+  }
+
+  // Analyst note (the "link" field)
+  if (d.link) {
+    html += `<div class="dossier-section"><h3>Analyst Note</h3>`;
+    html += `<p style="color:#64748b;font-style:italic">${d.link}</p></div>`;
+  }
+
+  // Categories
+  const catNames = {core:"Core Ring",finance:"Finance",politics:"Politics",intel:"Intelligence",tech:"Tech",media:"Media & Celebrity"};
+  const nodeCats = Object.entries(categories).filter(([k,v])=>v.includes(d.id)).map(([k])=>k);
+  if (nodeCats.length) {
+    html += `<div class="dossier-section"><h3>Network Categories</h3><div style="display:flex;gap:4px;flex-wrap:wrap">`;
+    nodeCats.forEach(c => {
+      const isCoreTag = c === "core";
+      html += `<span class="cat-tag" style="${isCoreTag?'background:#fef2f2;color:#dc2626;border-color:#fecaca':''}">${catNames[c]||c}</span>`;
+    });
+    html += `</div></div>`;
+  }
+
+  // Profile fields
+  html += `<div class="dossier-section"><h3>Profile</h3>`;
+  html += `<div class="dossier-field"><div class="fl">Subject ID</div><div class="fv" style="font-family:ui-monospace,monospace;color:${color}">${d.id.toUpperCase()}</div></div>`;
+  html += `<div class="dossier-field"><div class="fl">Classification</div><div class="fv">${typeLabel[d.type] || d.type}</div></div>`;
+  if(d.networth) html += `<div class="dossier-field"><div class="fl">Net Worth</div><div class="fv">${d.networth}</div></div>`;
+  if(d.birthday_book) html += `<div class="dossier-field"><div class="fl">Birthday Book</div><div class="fv" style="color:#dc2626">✓ Signed Epstein's birthday book</div></div>`;
+  html += `</div>`;
+
+  // Connections
+  const conns = [];
+  links.forEach(l => {
+    const sid = l.source.id || l.source;
+    const tid = l.target.id || l.target;
+    if (sid === d.id) {
+      const target = nodes.find(n => n.id === tid);
+      if (target) conns.push({node: target, strength: l.strength || 0.5, direction: "→"});
+    }
+    if (tid === d.id) {
+      const source = nodes.find(n => n.id === sid);
+      if (source) conns.push({node: source, strength: l.strength || 0.5, direction: "←"});
+    }
+  });
+  conns.sort((a, b) => b.strength - a.strength);
+
+  html += `<div class="dossier-section"><h3>Connections (${conns.length})</h3>`;
+  html += `<ul class="conn-list">`;
+  conns.forEach(c => {
+    const sc = c.strength >= 0.7 ? "str-high" : c.strength >= 0.4 ? "str-med" : "str-low";
+    const pct = Math.round(c.strength * 100);
+    const coreTag = coreSet.has(c.node.id) ? ' <span style="color:#dc2626;font-size:8px">●</span>' : '';
+    html += `<li data-id="${c.node.id}">`;
+    html += `<span class="conn-name"><span style="color:${C[c.node.type]||'#94a3b8'}">●</span> ${c.direction} ${c.node.label}${coreTag}</span>`;
+    html += `<span class="conn-strength ${sc}">${pct}%</span>`;
+    html += `</li>`;
+  });
+  html += `</ul></div>`;
+
+  // Threat assessment
+  const threatLevel = d.type==="center"?"CRITICAL":d.type==="convicted"?"HIGH":isCore?"HIGH":conns.length>10?"ELEVATED":conns.length>5?"MODERATE":"LOW";
+  const threatColors = {CRITICAL:"#dc2626",HIGH:"#ea580c",ELEVATED:"#d97706",MODERATE:"#6366f1",LOW:"#94a3b8"};
+  const threatBg = {CRITICAL:"#fef2f2",HIGH:"#fff7ed",ELEVATED:"#fffbeb",MODERATE:"#eef2ff",LOW:"#f8fafc"};
+  html += `<div class="dossier-section"><h3>Assessment</h3>`;
+  html += `<span class="threat-badge" style="background:${threatBg[threatLevel]};color:${threatColors[threatLevel]};border:1px solid ${threatColors[threatLevel]}30">${threatLevel}</span>`;
+  html += `<div style="margin-top:8px;color:#94a3b8;font-size:11px">${conns.length} direct connections · Network weight: ${d.radius}</div>`;
+  html += `</div>`;
+
+  // Footer
+  html += `<div style="margin-top:24px;padding-top:12px;border-top:1px solid #e2e8f0;color:#cbd5e1;font-size:9px;text-align:center;letter-spacing:0.5px">`;
+  html += `FILE REF: EP-NET-${d.id.toUpperCase()} · CLASSIFICATION: RESTRICTED`;
+  html += `</div>`;
+
+  body.innerHTML = html;
+
+  // Click connections to navigate
+  body.querySelectorAll(".conn-list li").forEach(li => {
+    li.addEventListener("click", () => {
+      const targetNode = nodes.find(n => n.id === li.dataset.id);
+      if (targetNode) { body.scrollTop = 0; openDossier(targetNode); }
+    });
+  });
+
+  panel.classList.add("open");
+  panel.scrollTop = 0;
+}
+
+nodeEl.on("click", function(ev, d) {
+  ev.stopPropagation();
+  openDossier(d);
+});
+
+document.getElementById("dossier-close").addEventListener("click", () => {
+  document.getElementById("dossier").classList.remove("open");
+});
+
+svg.on("click", () => {
+  document.getElementById("dossier").classList.remove("open");
+});
+
+// ═══════════════════════════════════════════════════════
+// SIMULATION TICK
+// ═══════════════════════════════════════════════════════
+sim.on("tick",()=>{
+  linkEl.attr("x1",d=>d.source.x).attr("y1",d=>d.source.y).attr("x2",d=>d.target.x).attr("y2",d=>d.target.y);
+  nodeEl.attr("transform",d=>`translate(${d.x},${d.y})`);
+  lblEl.attr("x",d=>d.x).attr("y",d=>d.y);
+});
+
+// ═══════════════════════════════════════════════════════
+// CATEGORY BUTTONS
+// ═══════════════════════════════════════════════════════
+let activeCat = "all";
+document.querySelectorAll(".cat-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeCat = btn.dataset.cat;
+    applyFilters();
+  });
+});
+
+// ═══════════════════════════════════════════════════════
+// SEARCH
+// ═══════════════════════════════════════════════════════
+d3.select("#search").on("input",function(){applyFilters();});
+
+// ═══════════════════════════════════════════════════════
+// UNIFIED FILTER
+// ═══════════════════════════════════════════════════════
+function applyFilters(){
+  const q = document.getElementById("search").value.toLowerCase();
+  const at=new Set();d3.selectAll(".tf").each(function(){if(this.checked)at.add(this.value);});
+  const ms=+d3.select("#str").property("value");
+  const so=d3.select("#orphans").property("checked");
+  const showLabels=d3.select("#labels").property("checked");
+  const catSet = activeCat === "all" ? null : new Set(categories[activeCat] || []);
+  const ln=new Set();
+  links.forEach(l=>{if((l.strength||0.5)>=ms){ln.add(l.source.id||l.source);ln.add(l.target.id||l.target);}});
+
+  function nodeVisible(d) {
+    if (!at.has(d.type)) return false;
+    if (catSet && !catSet.has(d.id)) return false;
+    if (!so && !ln.has(d.id)) return false;
+    return true;
+  }
+  function nodeSearchMatch(d) {
+    if (!q) return true;
+    return d.label.toLowerCase().includes(q);
+  }
+
+  nodeEl.attr("display", d => nodeVisible(d) ? "block" : "none");
+  nodeEl.select("circle:last-of-type").attr("opacity", d => nodeVisible(d) && nodeSearchMatch(d) ? 0.9 : 0.15);
+  lblEl.attr("display", d => (nodeVisible(d) && showLabels) ? "block" : "none");
+  lblEl.attr("opacity", d => nodeSearchMatch(d) ? 1 : 0.1);
+
+  linkEl.attr("display", d => {
+    if ((d.strength||0.5) < ms) return "none";
+    const sid=d.source.id||d.source, tid=d.target.id||d.target;
+    const sn=nodes.find(n=>n.id===sid), tn=nodes.find(n=>n.id===tid);
+    if(!sn||!tn) return "none";
+    if(!nodeVisible(sn)||!nodeVisible(tn)) return "none";
+    return "block";
+  });
+
+  // Update stats
+  let visN=0, visL=0;
+  nodes.forEach(n=>{if(nodeVisible(n))visN++});
+  links.forEach(l=>{
+    const sid=l.source.id||l.source, tid=l.target.id||l.target;
+    const sn=nodes.find(n=>n.id===sid), tn=nodes.find(n=>n.id===tid);
+    if(sn&&tn&&nodeVisible(sn)&&nodeVisible(tn)&&(l.strength||0.5)>=ms) visL++;
+  });
+  d3.select("#stats").html(`${visN} of ${nodes.length} nodes · ${visL} of ${links.length} links<br>Scroll to zoom · Drag to move<br>Hover to highlight · Click for dossier`);
+}
+
+d3.selectAll(".tf").on("change",applyFilters);
+d3.select("#str").on("input",function(){d3.select("#sv").text(this.value);applyFilters();});
+d3.select("#labels").on("change",applyFilters);
+d3.select("#orphans").on("change",applyFilters);
+applyFilters();
+</script>
+</body>
+</html>
